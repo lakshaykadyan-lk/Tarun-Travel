@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Days spent in India and the UAE, tracked against the 180-day residency line and the UAE visit-visa limit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E6B77'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23fff' opacity='.45'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23fff' opacity='.45'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Tarun's Residency Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EDF1F4; --surface:#FFFFFF; --surface-2:#F5F8FA; --sunken:#E4EAEF;
+  --line:#D6DEE5; --line-2:#BFCBD5;
+  --text:#0F1922; --text-2:#4B5C6B; --text-3:#7C8D9B;
+  --accent:#0E6B77; --accent-soft:#D2E9EC;
+  --uae:#0E6B77; --uae-2:#3FA3AF; --uae-soft:#D2E9EC;
+  --ind:#65479B; --ind-2:#9578C9; --ind-soft:#E4DCF2;
+  --els:#7C8D9B; --els-soft:#DFE5EA;
+  --unk:#C3CDD5;
+  --out:#DDE4EA;
+  --ok:#2C7A50; --ok-bg:#DDEEE4;
+  --warn:#9C6714; --warn-bg:#F6EAD3;
+  --crit:#AB362F; --crit-bg:#F7DEDB;
+  --shadow:0 1px 2px rgba(15,25,34,.06), 0 8px 24px -12px rgba(15,25,34,.18);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C131A; --surface:#141E28; --surface-2:#1A2632; --sunken:#101922;
+    --line:#243240; --line-2:#334553;
+    --text:#E2EAF1; --text-2:#9EAFBE; --text-3:#6E8090;
+    --accent:#4CBCC9; --accent-soft:#123A41;
+    --uae:#3AA9B7; --uae-2:#7FD6DF; --uae-soft:#123A41;
+    --ind:#9B7FD4; --ind-2:#BFAAE8; --ind-soft:#2A2140;
+    --els:#69808F; --els-soft:#1F2B36;
+    --unk:#39485A;
+    --out:#212E3A;
+    --ok:#5AB585; --ok-bg:#153023;
+    --warn:#D6A44E; --warn-bg:#33280F;
+    --crit:#E37D73; --crit-bg:#3A1C19;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C131A; --surface:#141E28; --surface-2:#1A2632; --sunken:#101922;
+  --line:#243240; --line-2:#334553;
+  --text:#E2EAF1; --text-2:#9EAFBE; --text-3:#6E8090;
+  --accent:#4CBCC9; --accent-soft:#123A41;
+  --uae:#3AA9B7; --uae-2:#7FD6DF; --uae-soft:#123A41;
+  --ind:#9B7FD4; --ind-2:#BFAAE8; --ind-soft:#2A2140;
+  --els:#69808F; --els-soft:#1F2B36;
+  --unk:#39485A;
+  --out:#212E3A;
+  --ok:#5AB585; --ok-bg:#153023;
+  --warn:#D6A44E; --warn-bg:#33280F;
+  --crit:#E37D73; --crit-bg:#3A1C19;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px; margin:0 auto; padding:28px 20px 72px; display:flex; flex-direction:column; gap:22px}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif; margin:0; text-wrap:balance; font-weight:700}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-3); font-weight:500}
+
+header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(24px,3.4vw,33px); letter-spacing:-.02em; line-height:1.1}
+header .sub{color:var(--text-2); margin-top:5px; font-size:13px; max-width:62ch}
+.asof{text-align:right; font-size:12px; color:var(--text-3)}
+.asof b{display:block; font-family:"IBM Plex Mono",monospace; color:var(--text); font-size:14px; font-weight:500}
+
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+
+/* twin gauges */
+.twin{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media(max-width:760px){.twin{grid-template-columns:1fr}}
+.gauge{padding:18px 20px 17px; display:flex; flex-direction:column; gap:13px; position:relative; overflow:hidden}
+.gauge::before{content:""; position:absolute; inset:0 auto 0 0; width:4px; background:var(--hue)}
+.gauge .top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.flag{display:inline-flex; align-items:center; gap:7px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--hue); font-weight:600}
+.flag i{width:9px;height:9px;border-radius:2px;background:var(--hue);display:inline-block}
+.bignum{display:flex; align-items:baseline; gap:8px; margin-top:9px}
+.bignum .n{font-family:"Bricolage Grotesque",sans-serif; font-size:56px; font-weight:700; line-height:.86; letter-spacing:-.035em; font-variant-numeric:tabular-nums}
+.bignum .d{font-size:14px; color:var(--text-2)}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; font-family:"IBM Plex Mono",monospace; white-space:nowrap}
+.pill.ok{background:var(--ok-bg); color:var(--ok)} .pill.warn{background:var(--warn-bg); color:var(--warn)} .pill.crit{background:var(--crit-bg); color:var(--crit)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.meter{display:flex; flex-direction:column; gap:6px}
+.track{height:11px; background:var(--sunken); border-radius:6px; position:relative; overflow:hidden}
+.fill{position:absolute; left:0; top:0; height:100%; border-radius:6px 0 0 6px; background:var(--barcol,var(--hue)); transition:width .4s cubic-bezier(.4,0,.2,1)}
+.risk{position:absolute; top:0; height:100%; transition:.4s cubic-bezier(.4,0,.2,1);
+  background:repeating-linear-gradient(45deg,var(--warn),var(--warn) 3px,transparent 3px,transparent 6px)}
+.limitmark{position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--text); opacity:.5}
+.conseq{border-radius:8px; padding:10px 12px; font-size:12.4px; line-height:1.5; display:flex; gap:9px; align-items:flex-start}
+.conseq .ic{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:2px 6px; border-radius:4px; white-space:nowrap; flex:none; margin-top:1px}
+.conseq.safe{background:var(--ok-bg); color:var(--ok)} .conseq.safe .ic{background:var(--ok); color:var(--surface)}
+.conseq.near{background:var(--warn-bg); color:var(--warn)} .conseq.near .ic{background:var(--warn); color:var(--surface)}
+.conseq.hit{background:var(--crit-bg); color:var(--crit)} .conseq.hit .ic{background:var(--crit); color:var(--surface)}
+.conseq b{color:inherit; font-weight:700}
+.mlabels{display:flex; justify-content:space-between; font-size:11px; color:var(--text-3); gap:10px}
+.verdict{font-size:12.8px; color:var(--text-2); line-height:1.5; min-height:38px}
+.verdict b{color:var(--text); font-weight:600}
+.gauge .basis{font-size:11px; color:var(--text-3); border-top:1px solid var(--line); padding-top:9px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+
+/* share of year */
+.share{padding:16px 18px; display:flex; flex-direction:column; gap:11px}
+.sbar{display:flex; height:26px; border-radius:6px; overflow:hidden; background:var(--sunken)}
+.sbar i{display:block; height:100%; position:relative}
+.sbar i span{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:"IBM Plex Mono",monospace; font-size:11px; color:#fff; font-variant-numeric:tabular-nums}
+.slegend{display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; color:var(--text-2)}
+.slegend span{display:inline-flex; align-items:center; gap:7px}
+.sw{width:11px;height:11px;border-radius:2.5px;display:inline-block; flex:none}
+.slegend b{font-family:"IBM Plex Mono",monospace; color:var(--text); font-weight:600}
+
+/* settings */
+.rules{padding:13px 16px; display:flex; flex-direction:column; gap:11px}
+.rrow{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px}
+.rrow > .lead{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--hue,var(--text-3)); width:58px; flex:none; font-weight:600}
+.grp{display:flex; align-items:center; gap:7px}
+.grp label{font-size:11.5px; color:var(--text-3)}
+input,select,button{font-family:inherit; font-size:13px; color:var(--text)}
+input[type=number],input[type=text],input[type=date],select{background:var(--surface-2); border:1px solid var(--line-2); border-radius:7px; padding:5px 8px; min-width:0}
+input[type=number]{width:64px; font-family:"IBM Plex Mono",monospace}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+button{background:var(--surface-2); border:1px solid var(--line-2); border-radius:7px; padding:6px 12px; cursor:pointer; font-weight:500}
+button:hover{background:var(--accent-soft); border-color:var(--accent)}
+button.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+:root[data-theme="dark"] button.primary,:root:not([data-theme="light"]) button.primary{color:#07161A}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) button.primary{color:#fff}}
+button.primary:hover{filter:brightness(1.08)}
+button.ghost{background:transparent; border-color:transparent; color:var(--text-3); padding:4px 7px}
+button.ghost:hover{background:var(--sunken); border-color:transparent; color:var(--crit)}
+
+section{display:flex; flex-direction:column; gap:11px}
+.shead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.shead h2{font-size:17px; letter-spacing:-.01em}
+.shead .note{font-size:12px; color:var(--text-3)}
+
+/* calendar */
+.cal{padding:16px 18px 14px; overflow-x:auto}
+.calgrid{display:grid; grid-template-columns:38px repeat(31,minmax(15px,1fr)); gap:3px; min-width:660px}
+.calgrid .mlab{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--text-3); display:flex; align-items:center; letter-spacing:.04em}
+.calgrid .dnum{font-family:"IBM Plex Mono",monospace; font-size:9px; color:var(--text-3); text-align:center; padding-bottom:2px}
+.cell{aspect-ratio:1; border-radius:2.5px; background:var(--out)}
+.cell.void{background:transparent}
+.cell.today{outline:2px solid var(--text); outline-offset:1px; z-index:2; position:relative}
+.cell:hover{filter:brightness(1.2)}
+.readout{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--text-2); min-height:16px; margin-top:10px}
+.callegend{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:10px; font-size:11.5px; color:var(--text-3)}
+.callegend span{display:inline-flex; align-items:center; gap:6px}
+
+/* month table */
+.mtbl{padding:6px 0}
+.mrow{display:grid; grid-template-columns:44px 1fr 128px; align-items:center; gap:14px; padding:6px 18px}
+.mrow.head{padding-bottom:2px}
+.mrow.head span{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3)}
+.mn{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--text-2)}
+.mstack{display:flex; height:15px; border-radius:3px; overflow:hidden; background:var(--sunken)}
+.mstack i{display:block; height:100%}
+.mvals{display:flex; gap:10px; justify-content:flex-end; font-family:"IBM Plex Mono",monospace; font-size:12px; font-variant-numeric:tabular-nums}
+.mvals b{font-weight:600; min-width:26px; text-align:right; display:inline-block}
+
+.tblwrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); font-weight:500; text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); white-space:nowrap; background:var(--surface-2)}
+td{padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--surface-2)}
+td.num,th.num{text-align:right; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+.tid{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--accent); font-weight:500}
+.route{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+.arrow{color:var(--text-3)}
+.tag{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.07em; text-transform:uppercase; padding:2px 6px; border-radius:4px; background:var(--sunken); color:var(--text-3); white-space:nowrap}
+.tag.uae{background:var(--uae-soft); color:var(--uae)}
+.tag.ind{background:var(--ind-soft); color:var(--ind)}
+.tag.unk{background:var(--warn-bg); color:var(--warn)}
+tr.excluded td{opacity:.44}
+tr.excluded .tid{text-decoration:line-through}
+tr.gap td{background:var(--warn-bg)}
+tr.gap:hover td{background:var(--warn-bg)}
+.cdot{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:7px;vertical-align:middle;flex:none}
+
+.sw2{position:relative; display:inline-block; width:34px; height:19px; flex:none}
+.sw2 input{opacity:0; width:0; height:0; position:absolute}
+.sw2 i{position:absolute; inset:0; background:var(--line-2); border-radius:999px; transition:.18s}
+.sw2 i::before{content:""; position:absolute; width:15px; height:15px; left:2px; top:2px; background:var(--surface); border-radius:50%; transition:.18s}
+.sw2 input:checked + i{background:var(--accent)}
+.sw2 input:checked + i::before{transform:translateX(15px)}
+.sw2 input:focus-visible + i{outline:2px solid var(--accent); outline-offset:2px}
+
+.review{display:flex; flex-direction:column}
+.rev{display:grid; grid-template-columns:auto 1fr auto; gap:14px; padding:14px 16px; border-bottom:1px solid var(--line); align-items:start}
+.rev:last-child{border-bottom:none}
+.rev .sev{width:3px; border-radius:2px; align-self:stretch; background:var(--warn)}
+.rev.info .sev{background:var(--text-3)}
+.rev h3{font-size:13.5px; font-weight:600; font-family:"IBM Plex Sans",sans-serif; margin-bottom:3px}
+.rev p{margin:0; font-size:12.5px; color:var(--text-2); line-height:1.5}
+.rev .act{display:flex; align-items:center; gap:9px; font-size:11px; color:var(--text-3); white-space:nowrap; padding-top:2px; font-family:"IBM Plex Mono",monospace; letter-spacing:.04em; text-transform:uppercase}
+.empty{padding:20px 16px; color:var(--text-3); font-size:13px}
+
+.addform{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; padding:16px; background:var(--surface-2); border-top:1px solid var(--line)}
+.addform .f{display:flex; flex-direction:column; gap:4px}
+.addform .f label{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--text-3)}
+.addform .actions{display:flex; align-items:flex-end; gap:8px; grid-column:1 / -1; flex-wrap:wrap; padding-top:2px}
+.addform .actions button{white-space:nowrap}
+.addform .f, .addform .actions{min-width:0}
+.addform input{width:100%; min-width:0}
+
+.hint{font-size:12px; color:var(--text-3)}
+.filebtn{background:var(--surface-2); border:1px solid var(--line-2); border-radius:7px; padding:6px 12px;
+  cursor:pointer; font-weight:500; font-size:13px; white-space:nowrap; display:inline-flex; align-items:center}
+.filebtn:hover{background:var(--accent-soft); border-color:var(--accent)}
+.filebtn input{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
+.filebtn:focus-within{outline:2px solid var(--accent); outline-offset:2px}
+
+footer{border-top:1px solid var(--line); padding-top:16px; color:var(--text-3); font-size:12px; line-height:1.6}
+footer b{color:var(--text-2); font-weight:600}
+footer ul{margin:8px 0 0; padding-left:17px}
+footer li{margin-bottom:4px}
+.savestate{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--text-3)}
+
+/* flex/grid children default to min-width:auto, which lets the wide calendar
+   and tables push the page sideways instead of scrolling inside their own box */
+.wrap > *, section > *, .panel, .tblwrap, .cal{min-width:0}
+@media(max-width:520px){
+  .wrap{padding:20px 14px 56px; gap:18px}
+  .bignum .n{font-size:46px}
+  header h1{font-size:23px}
+  .rrow > .lead{width:100%}
+  .addform{grid-template-columns:1fr 1fr}
+  .mrow{grid-template-columns:34px 1fr 110px; gap:9px; padding:6px 12px}
+  .gauge{padding:16px 16px 15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Travel compliance &middot; Tetr</div>
+      <h1>Tarun Gangwar &mdash; days by country</h1>
+      <div class="sub">Where he has physically been, built leg by leg from issued tickets and boarding passes and cross-checked against the travel-desk portal. India against the 180-day residency line that puts worldwide income in scope, the UAE against its visit-visa limit. The count advances on its own each day.</div>
+    </div>
+    <div class="asof">as of<b class="mono" id="asof">&mdash;</b></div>
+  </header>
+
+  <div class="twin">
+    <div class="panel gauge" id="gIND" style="--hue:var(--ind)">
+      <div class="top">
+        <div>
+          <div class="flag"><i></i> India &middot; tax residency</div>
+          <div class="bignum"><span class="n" id="indN">0</span><span class="d" id="indD">days</span></div>
+        </div>
+        <span class="pill" id="indPill"><span class="dot"></span><span id="indTxt">&mdash;</span></span>
+      </div>
+      <div class="meter">
+        <div class="track"><div class="fill" id="indFill" style="width:0%"></div><div class="risk" id="indRisk" style="left:0;width:0"></div></div>
+        <div class="mlabels"><span id="indWin">&mdash;</span><span id="indHead">&mdash;</span></div>
+      </div>
+      <div class="conseq" id="indConseq"><span class="ic">&mdash;</span><span></span></div>
+      <div class="verdict" id="indVerdict">&mdash;</div>
+      <div class="basis"><span id="indYtd">&mdash;</span><span id="indVisits">&mdash;</span></div>
+    </div>
+
+    <div class="panel gauge" id="gUAE" style="--hue:var(--uae)">
+      <div class="top">
+        <div>
+          <div class="flag"><i></i> United Arab Emirates &middot; visa</div>
+          <div class="bignum"><span class="n" id="uaeN">0</span><span class="d" id="uaeD">days</span></div>
+        </div>
+        <span class="pill" id="uaePill"><span class="dot"></span><span id="uaeTxt">&mdash;</span></span>
+      </div>
+      <div class="meter">
+        <div class="track"><div class="fill" id="uaeFill" style="width:0%"></div><div class="risk" id="uaeRisk" style="left:0;width:0"></div></div>
+        <div class="mlabels"><span id="uaeWin">&mdash;</span><span id="uaeHead">&mdash;</span></div>
+      </div>
+      <div class="conseq" id="uaeConseq"><span class="ic">&mdash;</span><span></span></div>
+      <div class="verdict" id="uaeVerdict">&mdash;</div>
+      <div class="basis"><span id="uaeYtd">&mdash;</span><span id="uaeVisits">&mdash;</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="shead"><h2>Where the year has gone</h2><span class="note" id="shareNote">&mdash;</span></div>
+    <div class="panel share">
+      <div class="sbar" id="sbar"></div>
+      <div class="slegend" id="slegend"></div>
+    </div>
+  </section>
+
+  <div class="panel rules">
+    <div class="rrow" style="--hue:var(--ind)">
+      <span class="lead">India</span>
+      <div class="grp"><label>resident above</label><input type="number" id="indThr" min="1" max="366" value="180"><label>days</label></div>
+      <div class="grp"><label>counted over</label>
+        <select id="indMode"><option value="cal">the calendar year</option><option value="fy">the financial year (Apr&ndash;Mar)</option><option value="rolling">any rolling window</option></select>
+      </div>
+      <div class="grp" id="indWinGrp" hidden><label>of</label><input type="number" id="indWinN" min="1" max="730" value="365"><label>days</label></div>
+      <div class="grp"><label>tax if resident</label><input type="number" id="taxRate" min="0" max="100" value="33"><label>%</label></div>
+    </div>
+    <div class="rrow" style="--hue:var(--uae)">
+      <span class="lead">UAE</span>
+      <div class="grp"><label>limit</label><input type="number" id="uaeThr" min="1" max="366" value="90"><label>days</label></div>
+      <div class="grp"><label>counted over</label>
+        <select id="uaeMode"><option value="rolling">any rolling window</option><option value="cal">the calendar year</option><option value="fy">the financial year (Apr&ndash;Mar)</option></select>
+      </div>
+      <div class="grp" id="uaeWinGrp"><label>of</label><input type="number" id="uaeWinN" min="1" max="730" value="180"><label>days</label></div>
+    </div>
+    <div class="rrow">
+      <span class="lead" style="--hue:var(--text-3)">Both</span>
+      <div class="grp"><label>travel days</label>
+        <select id="rule"><option value="both">count in both countries</option><option value="nights">count in the arrival country only</option><option value="neither">count in neither</option></select>
+      </div>
+      <div class="grp"><label>Abu Dhabi</label>
+        <select id="ad"><option value="uae">counts as UAE</option><option value="no">excluded, Dubai only</option></select>
+      </div>
+      <div class="grp" id="yearGrp" hidden><label>viewing</label><select id="yearSel"></select></div>
+      <div class="grp" style="margin-left:auto"><span class="savestate" id="saveState">&mdash;</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="shead">
+      <h2>Presence calendar</h2>
+      <span class="note">Every day of 2026, coloured by where he was. Split cells are travel days.</span>
+    </div>
+    <div class="panel cal">
+      <div class="calgrid" id="calgrid"></div>
+      <div class="readout" id="readout">Hover any day to see the date, the country, and the leg that put him there.</div>
+      <div class="callegend">
+        <span><i class="sw" style="background:var(--uae)"></i> UAE</span>
+        <span><i class="sw" style="background:var(--ind)"></i> India</span>
+        <span><i class="sw" style="background:var(--els)"></i> Elsewhere</span>
+        <span><i class="sw" id="unkSw"></i> No record</span>
+        <span><i class="sw" style="background:linear-gradient(135deg,var(--ind) 50%,var(--uae) 50%)"></i> Travel day</span>
+        <span><i class="sw" style="background:var(--out);outline:2px solid var(--text);outline-offset:1px"></i> Today</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Month by month</h2><span class="note">UAE &middot; India &middot; elsewhere &middot; no record</span></div>
+    <div class="panel mtbl" id="months"></div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <h2>Location timeline</h2>
+      <span class="note">One row per continuous stretch in a country, newest first.</span>
+    </div>
+    <div class="panel tblwrap">
+      <table>
+        <thead><tr><th>Country</th><th>From</th><th>To</th><th class="num">Days</th><th>Arrived on</th><th>Left on</th></tr></thead>
+        <tbody id="timeline"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <h2>Flight legs</h2>
+      <span class="note"><span id="legCount">0</span> legs &middot; <b>ticket</b> = confirmed from the travel sheet, <b>portal</b> = booking record only &middot; toggle <b>Flown</b> off for a booking that was cancelled or rebooked</span>
+    </div>
+    <div class="panel">
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>Date</th><th>Ticket</th><th>Route</th><th class="num">Budget</th><th style="text-align:center">Flown</th><th></th></tr></thead>
+          <tbody id="legs"></tbody>
+        </table>
+      </div>
+      <div class="addform">
+        <div class="f"><label for="nDate">Date</label><input type="date" id="nDate"></div>
+        <div class="f"><label for="nId">Ticket ID</label><input type="text" id="nId" placeholder="TR#9999"></div>
+        <div class="f"><label for="nFrom">From</label><input type="text" id="nFrom" placeholder="Delhi, India" list="places"></div>
+        <div class="f"><label for="nTo">To</label><input type="text" id="nTo" placeholder="Dubai - United Arab Emirates" list="places"></div>
+        <div class="f"><label for="nBudget">Budget (INR)</label><input type="text" id="nBudget" placeholder="0"></div>
+        <div class="actions">
+        <button class="primary" id="addBtn">Add leg</button>
+        <button id="csvBtn">Export CSV</button>
+        <button id="jsonBtn" title="Save the whole ledger as a file you can send to someone else">Save file</button>
+        <label class="filebtn">Load file<input type="file" id="importFile" accept=".json,application/json"></label>
+        <button id="resetBtn" title="Discard local changes and return to the source travel data">Reset</button>
+      </div>
+        <datalist id="places">
+          <option value="Delhi, India"></option>
+          <option value="Dubai - United Arab Emirates"></option>
+          <option value="Abu Dhabi - United Arab Emirates"></option>
+          <option value="Mumbai, Maharashtra, India"></option>
+          <option value="Bangalore, Karnataka, India"></option>
+          <option value="Hyderabad, Telangana, India"></option>
+          <option value="London, UK"></option>
+          <option value="Ghana"></option>
+        </datalist>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>How the two numbers are built.</b> Every flown leg moves him from one country to the next, so the year reads as a chain of stays rather than a list of trips. A stay runs from the day he lands to the day he leaves.
+    <ul>
+      <li><b>The India rule as applied here:</b> more than 180 days in the country in one year makes him resident, and resident means worldwide income is taxable in India at 33% no matter where it was earned. Both the day count and the rate are editable above. India's statutory test is worded as 182 days in the <i>financial</i> year, 1 April to 31 March, which produces a very different number from the same travel &mdash; the year basis is a dropdown so you can see both. Confirm which applies with your accountant; this is a tracker, not tax advice.</li>
+      <li><b>Travel days count twice by default.</b> On 29 August he was in India in the morning and the UAE by night, so that day counts for both. The two totals will therefore add to more than the days elapsed. That is the immigration reading; the setting above changes it.</li>
+      <li><b>Days at risk.</b> Where the chain breaks &mdash; a leg departs a country he was never recorded arriving in &mdash; those days belong to nobody and are shown hatched. They are excluded from the confirmed count but added into the at-risk figure, because if they turn out to have been spent in India they count against the 180. Adding the missing return leg below resolves them.</li>
+      <li><b>Two sources.</b> Legs tagged <i>ticket</i> come from the travel sheet of issued e-tickets and boarding passes and are the stronger evidence; those tagged <i>portal</i> exist only as booking requests. Where the two disagree the ticket wins &mdash; the portal, for instance, records the 18 July Delhi&ndash;Dubai request, while the issued Air India ticket is for the 20th. A struck-through leg was marked not flown; hover it for the reason.</li>
+      <li>This is reconstructed from bookings, not passport stamps. Treat it as a working record to check against, not as evidence.</li>
+    </ul>
+    <br><b>Using this file.</b> It is a single self-contained page &mdash; open it in any browser, on a phone or a desktop, online or off. Today's date is read from the device, so the counters move on their own without anyone updating them.
+    <ul>
+      <li><b>Changes stay on the device that made them.</b> Adding a leg or changing a limit saves to that browser only; it does not reach anyone else's copy. To pass your version on, use <b>Save file</b> and send the JSON &mdash; the other person opens the page and uses <b>Load file</b>.</li>
+      <li><b>Reset</b> discards local changes and returns to the travel data the page shipped with. Click it twice to confirm.</li>
+      <li>Private or incognito windows forget everything on close, and a few browser settings block storage entirely. The status text beside the settings says which state you are in.</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+function todayLocal(){var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+var TODAY=todayLocal();
+var YEAR=TODAY.slice(0,4);        /* year being viewed in the calendar */
+var CHAIN_START=YEAR+"-01-01";    /* first day the chain is tracked from */
+
+/* Fallback view used before (or without) the shared store. Never written back. */
+var BASE_LEGS=[
+{id:"94IP53",date:"2026-01-19",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"BCK1FJ",date:"2026-01-23",from:"Delhi, India",to:"Chandigarh, India",src:"sheet",budget:150000,flown:true},
+{id:"CJZVUH",date:"2026-01-24",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"sheet",budget:0,flown:true},
+{id:"IMQ236",date:"2026-01-26",from:"Dubai - United Arab Emirates",to:"Shanghai, China",src:"sheet",budget:0,flown:true},
+{id:"PVG5MR",date:"2026-01-31",from:"Shanghai, China",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"EYQADS",date:"2026-02-13",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"WYBTJV",date:"2026-02-17",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"sheet",budget:0,flown:true},
+{id:"S7I6VB",date:"2026-03-06",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:19021,flown:true},
+{id:"856U5J",date:"2026-04-13",from:"Delhi, India",to:"Accra, Ghana",src:"sheet",budget:820000,flown:true},
+{id:"856U5J-b",date:"2026-04-16",from:"Accra, Ghana",to:"Washington, USA",src:"sheet",budget:0,flown:true},
+{id:"856U5J-c",date:"2026-04-22",from:"Newark, USA",to:"Bogota, Colombia",src:"sheet",budget:0,flown:true},
+{id:"856U5J-d",date:"2026-04-24",from:"Bogota, Colombia",to:"Mexico City, Mexico",src:"sheet",budget:0,flown:true},
+{id:"955CJR",date:"2026-04-27",from:"Mexico City, Mexico",to:"Shanghai, China",src:"sheet",budget:0,flown:true},
+{id:"955CJR-b",date:"2026-05-01",from:"Shanghai, China",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"TR#7939",date:"2026-05-09",from:"Hyderabad, Telangana, India",to:"Dubai - United Arab Emirates",src:"portal",budget:55000,flown:true},
+{id:"TR#7939-R",date:"2026-05-12",from:"Dubai - United Arab Emirates",to:"Hyderabad, Telangana, India",src:"portal",budget:0,flown:false},
+{id:"JABLB",date:"2026-05-14",from:"Dubai - United Arab Emirates",to:"Hyderabad, Telangana, India",src:"sheet",budget:76302,flown:true},
+{id:"EN7XQ5",date:"2026-05-29",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"sheet",budget:38810,flown:true},
+{id:"TR#8358",date:"2026-06-09",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:40000,flown:true},
+{id:"TR#8358-R",date:"2026-06-13",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:false},
+{id:"UD3RWX",date:"2026-06-13",from:"Navi Mumbai, India",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"M45GSI",date:"2026-06-14",from:"Delhi, India",to:"Bangalore, Karnataka, India",src:"sheet",budget:18561,flown:true},
+{id:"T7Q68C",date:"2026-06-15",from:"Bangalore, Karnataka, India",to:"Mumbai, Maharashtra, India",src:"sheet",budget:9512,flown:true},
+{id:"EHOB8O",date:"2026-06-16",from:"Mumbai, Maharashtra, India",to:"London, UK",src:"sheet",budget:220454,flown:true},
+{id:"N87EJS",date:"2026-06-17",from:"London, UK",to:"Dubai - United Arab Emirates",src:"sheet",budget:172254,flown:true},
+{id:"9PXH2C",date:"2026-06-25",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:27322,flown:true},
+{id:"KHTCXR",date:"2026-06-27",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"sheet",budget:20305,flown:true},
+{id:"HYM3JW",date:"2026-07-13",from:"Dubai - United Arab Emirates",to:"Bangalore, Karnataka, India",src:"sheet",budget:35665,flown:true},
+{id:"ZECSGA",date:"2026-07-14",from:"Bangalore, Karnataka, India",to:"Delhi, India",src:"sheet",budget:16328,flown:true},
+{id:"7OPC49",date:"2026-07-15",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:32632,flown:false},
+{id:"87MMSE",date:"2026-07-15",from:"Bangalore, Karnataka, India",to:"Delhi, India",src:"sheet",budget:0,flown:false},
+{id:"7DI9FR",date:"2026-07-19",from:"Lucknow, India",to:"Delhi, India",src:"sheet",budget:0,flown:true},
+{id:"7DGHXA",date:"2026-07-20",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"sheet",budget:37725,flown:true},
+{id:"TR#9099",date:"2026-07-28",from:"Abu Dhabi - United Arab Emirates",to:"Mumbai, Maharashtra, India",src:"portal",budget:18060,flown:true},
+{id:"TR#9100",date:"2026-07-29",from:"Mumbai, Maharashtra, India",to:"Bangalore, Karnataka, India",src:"portal",budget:10823,flown:true},
+{id:"TR#9162",date:"2026-07-30",from:"Bangalore, Karnataka, India",to:"Delhi, India",src:"portal",budget:18465,flown:true},
+{id:"TR#9196",date:"2026-08-01",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:36812,flown:true},
+{id:"TR#9511",date:"2026-08-17",from:"Dubai - United Arab Emirates",to:"Bangalore, Karnataka, India",src:"portal",budget:39978,flown:true},
+{id:"TR#9567",date:"2026-08-18",from:"Bangalore, Karnataka, India",to:"Mumbai, Maharashtra, India",src:"portal",budget:28074,flown:true},
+{id:"TR#9593",date:"2026-08-19",from:"Mumbai, Maharashtra, India",to:"Delhi, India",src:"portal",budget:7350,flown:true},
+{id:"TR#9681",date:"2026-08-22",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:33200,flown:true},
+{id:"TR#9737",date:"2026-08-25",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:48300,flown:true},
+{id:"TR#9737-R",date:"2026-08-27",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:true},
+{id:"TR#9809",date:"2026-08-29",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:19200,flown:true}
+];
+
+var NOTES={
+ "TR#7939-R":"Booked as the return of the 9 May round trip. The travel sheet has an Emirates e-ticket for Dubai&ndash;Hyderabad on 14 May instead, so this leg was moved.",
+ "TR#8358-R":"The 13 Jun Delhi&ndash;Dubai return contradicts the sheet, which has him flying Navi Mumbai&ndash;Delhi on 13 Jun and Mumbai&ndash;Zurich&ndash;London on 16 Jun, reaching Dubai from Heathrow on the 17th.",
+ "7OPC49":"An Air India ticket for Dubai&ndash;Delhi at 00:30 on 15 Jul with web check-in confirmed. It cannot have been flown: a boarding pass exists for Dubai&ndash;Bangalore on 13 Jul and another for Bangalore&ndash;Delhi on 14 Jul, so he had already left the UAE.",
+ "87MMSE":"A second Bangalore&ndash;Delhi ticket for 15 Jul, duplicating the 14 Jul boarding pass on PNR ZECSGA. Domestic either way, so it does not move the count."
+};
+
+var CFG={rule:"both", ad:"uae", taxRate:33,
+  uae:{thr:90, mode:"rolling", win:180},
+  ind:{thr:180, mode:"cal", win:365}};
+var legs=BASE_LEGS.map(function(l){return Object.assign({},l);});
+var db=null, cfgDoc=null;
+
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function D(s){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function S(d){return d.toISOString().slice(0,10);}
+function add(d,n){return new Date(d.getTime()+n*86400000);}
+function diff(a,b){return Math.round((b-a)/86400000);}
+function fmt(s){var d=D(s);return d.getUTCDate()+" "+MN[d.getUTCMonth()]+" "+d.getUTCFullYear();}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ---- country resolution ---- */
+function C(place){
+  var p=String(place||"");
+  if(/Abu Dhabi/i.test(p)) return CFG.ad==="uae" ? "UAE" : "Other";
+  if(/United Arab Emirates|Dubai|Sharjah/i.test(p)) return "UAE";
+  if(/India|Delhi|Mumbai|Bangalore|Bengaluru|Hyderabad|Kempegowda|Jalandhar|Chandigarh|Lucknow|Chennai|Kolkata|Pune|Goa|\(DEL\)|\(BLR\)|\(BOM\)/i.test(p)) return "India";
+  if(/not recorded|^$|unknown/i.test(p.trim())) return null;
+  return "Other";
+}
+function countryName(c,place){
+  if(c!=="Other") return c;
+  if(!place) return "Elsewhere";
+  var parts=String(place).split(",");
+  return parts[parts.length-1].trim() || parts[0].trim();
+}
+function hue(c){ return c==="UAE"?"var(--uae)":c==="India"?"var(--ind)":c==="none"?"var(--unk)":"var(--els)"; }
+function short(p){
+  return String(p||"").replace(/ - United Arab Emirates/," (UAE)")
+    .replace(/, Maharashtra, India|, Karnataka, India|, Telangana, India|, Punjab, India|, New Delhi|, India/g,"")
+    .replace(/Kempegowda International Airport \(BLR\)/,"Bangalore BLR")
+    .replace(/Delhi Airport \(DEL\)/,"Delhi DEL");
+}
+
+/* ---- window helpers ---- */
+function winRange(spec, asOf){
+  var d=D(asOf);
+  if(spec.mode==="cal") return [d.getUTCFullYear()+"-01-01", asOf];
+  if(spec.mode==="fy"){
+    var y=d.getUTCMonth()>=3 ? d.getUTCFullYear() : d.getUTCFullYear()-1;
+    return [y+"-04-01", asOf];
+  }
+  return [S(add(d,-(spec.win-1))), asOf];
+}
+function winLabel(spec, asOf){
+  var r=winRange(spec,asOf);
+  if(spec.mode==="cal") return "calendar year, from "+fmt(r[0]);
+  if(spec.mode==="fy") return "financial year, from "+fmt(r[0]);
+  return "rolling window opens "+fmt(r[0]);
+}
+
+/* ---- the model ---- */
+function build(){
+  var sorted=legs.filter(function(l){return l.flown!==false && l.date;})
+    .sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1);});
+  var issues=[], segs=[], travel={};
+
+  var usable=sorted.filter(function(l){
+    if(C(l.from)===null || C(l.to)===null){
+      issues.push({sev:"warn",title:"Leg with an incomplete route &mdash; "+esc(l.id),
+        body:"The portal records <b>"+esc(short(l.from)||"?")+"</b> &rarr; <b>"+esc(short(l.to)||"?")+"</b> on "+fmt(l.date)+". Without both endpoints it cannot be placed on the map, so it is skipped. Edit the leg below to include it."});
+      return false;
+    }
+    return true;
+  });
+
+  if(!usable.length) return {segs:[],dayMap:{},issues:issues,travel:{}};
+
+  /* One segment per continuous stretch in a country. Domestic hops move the
+     place but never open a new stay, so a week of Delhi-Bangalore-Mumbai
+     reads as one stretch in India, not three. */
+  CHAIN_START=usable[0].date.slice(0,4)+"-01-01";
+  var cur={c:C(usable[0].from), place:usable[0].from, inPlace:usable[0].from,
+           start:CHAIN_START, inLeg:null, assumed:true, seen:CHAIN_START, hops:[]};
+  usable.forEach(function(L){
+    var cf=C(L.from), ct=C(L.to);
+    if(cf!==cur.c){
+      /* unrecorded movement: close the known stay, open a gap, land at the departure country */
+      segs.push({c:cur.c, place:cur.place, inPlace:cur.inPlace, start:cur.start, end:cur.seen,
+                 inLeg:cur.inLeg, outLeg:null, assumed:cur.assumed, hops:cur.hops, broken:true});
+      var gs=S(add(D(cur.seen),1)), ge=S(add(D(L.date),-1));
+      if(gs<=ge) segs.push({c:"none", start:gs, end:ge, gapFrom:cur.place, gapTo:L.from,
+                            ends:[cur.c, cf]});
+      issues.push({sev:"warn",title:"No leg between "+esc(short(cur.place))+" and "+esc(short(L.from)),
+        body:"He was last recorded in <b>"+esc(short(cur.place))+"</b> on "+fmt(cur.seen)+", then <b>"+esc(L.id)+"</b> departs <b>"+esc(short(L.from))+"</b> on "+fmt(L.date)+". The journey between them is not in the portal, so "+(gs<=ge?("<b>"+(diff(D(gs),D(ge))+1)+" days</b> ("+fmt(gs)+" to "+fmt(ge)+")"):"those days")+" belong to no country. Add the missing leg below to close it."});
+      cur={c:cf, place:L.from, inPlace:L.from, start:L.date, inLeg:null, assumed:false, seen:L.date, hops:[]};
+    }
+    if(ct!==cur.c){
+      segs.push({c:cur.c, place:cur.place, inPlace:cur.inPlace, start:cur.start, end:L.date,
+                 inLeg:cur.inLeg, outLeg:L, assumed:cur.assumed, hops:cur.hops});
+      travel[L.date]={from:cf,to:ct,leg:L};
+      cur={c:ct, place:L.to, inPlace:L.to, start:L.date, inLeg:L, assumed:false, seen:L.date, hops:[]};
+    } else {
+      cur.place=L.to; cur.seen=L.date; cur.hops.push(L);
+    }
+  });
+  segs.push({c:cur.c, place:cur.place, inPlace:cur.inPlace, start:cur.start, end:TODAY,
+             inLeg:cur.inLeg, outLeg:null, open:true, assumed:cur.assumed, hops:cur.hops});
+
+  /* day attribution */
+  var dayMap={};
+  segs.forEach(function(s){
+    var a=D(s.start), b=D(s.end);
+    if(s.c!=="none"){
+      if(CFG.rule==="nights") b=add(b,-1);
+      if(CFG.rule==="neither"){ a=add(a,1); b=add(b,-1); }
+    }
+    s.days=0;
+    for(var c=a; c<=b; c=add(c,1)){
+      var k=S(c);
+      if(k>TODAY || k<CHAIN_START) continue;
+      (dayMap[k]=dayMap[k]||[]).push(s);
+      s.days++;
+    }
+    if(s.days<0) s.days=0;
+  });
+
+  legs.forEach(function(l){
+    if(l.flown===false && NOTES[l.id])
+      issues.push({sev:"info",title:"Excluded booking &mdash; "+esc(l.id),body:NOTES[l.id]});
+  });
+
+  return {segs:segs, dayMap:dayMap, issues:issues, travel:travel};
+}
+
+/* Days no leg can place, but only where this country sits at one end of the
+   gap — a Ghana-to-India gap is not evidence of time in the UAE. */
+function riskDays(m, country, from, to){
+  var n=0;
+  for(var c=D(from); c<=D(to); c=add(c,1)){
+    var k=S(c); if(k>TODAY) break;
+    var ss=m.dayMap[k]; if(!ss) continue;
+    for(var i=0;i<ss.length;i++){
+      var s=ss[i];
+      if(s.c==="none" && s.ends && s.ends.indexOf(country)>=0){ n++; break; }
+    }
+  }
+  return n;
+}
+
+function countryDays(m, country, from, to){
+  var n=0;
+  for(var c=D(from); c<=D(to); c=add(c,1)){
+    var k=S(c); if(k>TODAY) break;
+    var ss=m.dayMap[k]; if(!ss) continue;
+    for(var i=0;i<ss.length;i++) if(ss[i].c===country){ n++; break; }
+  }
+  return n;
+}
+
+function viewStart(){ return YEAR+"-01-01"; }
+function viewEnd(){ var e=YEAR+"-12-31"; return e<TODAY?e:TODAY; }
+function viewLastMonth(){ return YEAR<TODAY.slice(0,4) ? 11 : D(TODAY).getUTCMonth(); }
+
+/* ---- render ---- */
+function render(){
+  var m=build();
+  document.getElementById("asof").textContent=fmt(TODAY);
+  gauge(m,"India","ind",CFG.ind,true);
+  gauge(m,"UAE","uae",CFG.uae,false);
+  renderShare(m);
+  renderCalendar(m);
+  renderMonths(m);
+  renderTimeline(m);
+  renderLegs();
+}
+
+function gauge(m, country, pfx, spec, taxed){
+  var r=winRange(spec,TODAY);
+  var used=countryDays(m,country,r[0],r[1]);
+  var risk=riskDays(m,country,r[0],r[1]);
+  var worst=used+risk;
+  var pct=Math.min(100, used/spec.thr*100);
+  var riskPct=Math.min(100-pct, risk/spec.thr*100);
+  var state = used>spec.thr ? "crit" : (worst>=spec.thr || used>=spec.thr*0.85) ? "warn" : "ok";
+  var bar = state==="crit"?"var(--crit)":state==="warn"?"var(--warn)":hue(country);
+  document.getElementById(pfx==="uae"?"gUAE":"gIND").style.setProperty("--barcol",bar);
+  document.getElementById(pfx+"N").textContent=used;
+  document.getElementById(pfx+"D").textContent="of "+spec.thr+" days";
+  document.getElementById(pfx+"Fill").style.width=pct+"%";
+  var rk=document.getElementById(pfx+"Risk");
+  rk.style.left=pct+"%"; rk.style.width=riskPct+"%";
+  document.getElementById(pfx+"Win").textContent=winLabel(spec,TODAY);
+  document.getElementById(pfx+"Head").innerHTML = used<=spec.thr
+    ? "<b class='mono'>"+(spec.thr-used)+"</b> days of room"+(risk?" &middot; <b class='mono'>"+risk+"</b> at risk":"")
+    : "<b class='mono'>"+(used-spec.thr)+"</b> days over";
+  var p=document.getElementById(pfx+"Pill"); p.className="pill "+state;
+  document.getElementById(pfx+"Txt").textContent =
+    used>spec.thr ? (taxed?"Resident":"Over limit")
+    : worst>=spec.thr ? "At risk"
+    : state==="warn" ? "Approaching" : (taxed?"Non-resident":"Within limit");
+
+  /* consequence of crossing */
+  var cq=document.getElementById(pfx+"Conseq");
+  var cls = used>spec.thr ? "hit" : (worst>=spec.thr||used>=spec.thr*0.85) ? "near" : "safe";
+  var ic  = used>spec.thr ? (taxed?"Liable":"Breached") : worst>=spec.thr ? "At risk" : used>=spec.thr*0.85 ? "Close" : "Clear";
+  var msg;
+  if(taxed){
+    if(used>spec.thr) msg="Past "+spec.thr+" days in India, so worldwide income is taxable here at <b>"+CFG.taxRate+"%</b> for this year &mdash; wherever it was earned.";
+    else if(worst>=spec.thr) msg="<b>"+risk+" days</b> in April and May cannot be placed and sit either side of India. If they were spent here he is at <b>"+worst+"</b>, on or over the line, and the <b>"+CFG.taxRate+"%</b> worldwide charge is triggered.";
+    else if(used>=spec.thr*0.85) msg="<b>"+(spec.thr-used)+" days</b> from residency. Crossing "+spec.thr+" puts <b>worldwide</b> income in scope at <b>"+CFG.taxRate+"%</b>, not just what is earned in India.";
+    else msg="Under "+spec.thr+" days, so only India-sourced income is taxable. Crossing it puts <b>worldwide</b> income in scope at <b>"+CFG.taxRate+"%</b>.";
+  } else {
+    if(used>spec.thr) msg="Past the "+spec.thr+"-day visit limit for this window. Check the visa basis for the current stay.";
+    else if(worst>=spec.thr) msg="<b>"+risk+" unplaced days</b> could fall in this window, which would put the count at <b>"+worst+"</b>.";
+    else if(used>=spec.thr*0.85) msg="<b>"+(spec.thr-used)+" days</b> from the "+spec.thr+"-day visit limit, and he is in the country now.";
+    else msg="Inside the "+spec.thr+"-day visit allowance for this window.";
+  }
+  cq.className="conseq "+cls;
+  cq.innerHTML='<span class="ic">'+ic+'</span><span>'+msg+'</span>';
+
+  /* projection: continuous presence from tomorrow */
+  var proj=null;
+  if(used<spec.thr){
+    var sim={}; Object.keys(m.dayMap).forEach(function(k){sim[k]=m.dayMap[k];});
+    var fake={c:country};
+    for(var c=add(D(TODAY),1),i=0;i<420;c=add(c,1),i++){
+      sim[S(c)]=[fake];
+      var rr=winRange(spec,S(c)), n=0;
+      for(var d=D(rr[0]); d<=c; d=add(d,1)){
+        var ss=sim[S(d)]; if(!ss) continue;
+        for(var j=0;j<ss.length;j++) if(ss[j].c===country){ n++; break; }
+      }
+      if(n>spec.thr){ proj=S(c); break; }
+    }
+  }
+  var here=(m.segs.length && m.segs[m.segs.length-1].c===country);
+  var v=document.getElementById(pfx+"Verdict");
+  if(used>spec.thr) v.innerHTML="Already <b>"+(used-spec.thr)+" days past</b> the mark on this basis.";
+  else if(proj) v.innerHTML="He can spend <b>"+(spec.thr-used)+" more days</b> in "+country+" on this basis. Spent back to back from tomorrow, that runs out on <b>"+fmt(proj)+"</b>."+(here?" He is there now.":"");
+  else v.innerHTML="Continuous presence from today does not cross "+spec.thr+" days within the next year on this basis."+(here?" He is there now.":"");
+
+  var cal=countryDays(m,country,viewStart(),viewEnd());
+  var stays=m.segs.filter(function(s){return s.c===country && s.days>0;}).length;
+  var longest=m.segs.reduce(function(a,s){return s.c===country?Math.max(a,s.days):a;},0);
+  document.getElementById(pfx+"Ytd").innerHTML="<b class='mono'>"+cal+"</b> days in "+YEAR;
+  document.getElementById(pfx+"Visits").innerHTML="<b class='mono'>"+stays+"</b> stays &middot; longest <b class='mono'>"+longest+"</b>";
+}
+
+function renderShare(m){
+  var tally={}, elapsed=diff(D(viewStart()),D(viewEnd()))+1;
+  Object.keys(m.dayMap).forEach(function(k){
+    if(k<viewStart()||k>viewEnd()) return;
+    var seen={};
+    m.dayMap[k].forEach(function(s){ if(seen[s.c])return; seen[s.c]=1; tally[s.c]=(tally[s.c]||0)+1; });
+  });
+  var order=["India","UAE","Other","none"], total=order.reduce(function(a,c){return a+(tally[c]||0);},0)||1;
+  var names={India:"India",UAE:"UAE",Other:"Elsewhere",none:"No record"};
+  var bar="", leg="";
+  order.forEach(function(c){
+    var n=tally[c]||0; if(!n) return;
+    var w=n/total*100;
+    var bg = c==="none" ? "repeating-linear-gradient(45deg,var(--unk),var(--unk) 4px,transparent 4px,transparent 8px)" : hue(c);
+    bar+='<i style="width:'+w+'%;background:'+bg+'">'+(w>7?'<span>'+n+'</span>':'')+'</i>';
+    leg+='<span><i class="sw" style="background:'+bg+'"></i>'+names[c]+' <b>'+n+'</b> days</span>';
+  });
+  document.getElementById("sbar").innerHTML=bar;
+  document.getElementById("slegend").innerHTML=leg;
+  document.getElementById("shareNote").textContent=
+    elapsed+" days elapsed &middot; "+total+" country-days recorded, the difference being travel days counted twice";
+  document.getElementById("shareNote").innerHTML=
+    elapsed+" days elapsed &middot; "+total+" country-days, the excess being travel days that count in two places";
+  var sw=document.getElementById("unkSw");
+  if(sw) sw.style.background="repeating-linear-gradient(45deg,var(--unk),var(--unk) 3px,transparent 3px,transparent 6px)";
+}
+
+function renderCalendar(m){
+  var g=document.getElementById("calgrid");
+  var lastMonth=Math.max(viewLastMonth(), legs.reduce(function(a,l){
+    return l.date && l.date.slice(0,4)===YEAR ? Math.max(a, D(l.date).getUTCMonth()) : a;},0));
+  var h='<div></div>';
+  for(var d=1; d<=31; d++) h+='<div class="dnum">'+(d===1||d%5===0||d===31?d:"")+'</div>';
+  for(var mo=0; mo<=lastMonth; mo++){
+    h+='<div class="mlab">'+MN[mo]+'</div>';
+    var dim=new Date(Date.UTC(+YEAR,mo+1,0)).getUTCDate();
+    for(var dd=1; dd<=31; dd++){
+      if(dd>dim){ h+='<div class="cell void"></div>'; continue; }
+      var k=YEAR+"-"+String(mo+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+      var ss=m.dayMap[k], cls="cell"+(k===TODAY?" today":""), style="", tip=fmt(k)+" · ";
+      if(!ss||!ss.length){ tip+= (k>TODAY?"not yet":"no record"); style="background:var(--out)"; }
+      else{
+        var cs=[]; ss.forEach(function(s){ if(cs.indexOf(s.c)<0) cs.push(s.c); });
+        var col=cs.map(function(c){ return c==="none"
+          ? "repeating-linear-gradient(45deg,var(--unk),var(--unk) 3px,transparent 3px,transparent 6px)" : hue(c); });
+        if(cs.length>1) style="background:linear-gradient(135deg,"+hue(cs[0])+" 50%,"+hue(cs[1])+" 50%)";
+        else style="background:"+col[0]+(cs[0]==="none"?",var(--out)":"");
+        tip += cs.map(function(c){
+          var s=ss.filter(function(x){return x.c===c;})[0];
+          return c==="none" ? "no record" : countryName(c,s.place);
+        }).join(" then ");
+        var t=m.travel[k];
+        if(t) tip += " · flew "+t.leg.id+" "+short(t.leg.from)+" to "+short(t.leg.to);
+      }
+      h+='<div class="'+cls+'" style="'+style+'" data-tip="'+esc(tip)+'"></div>';
+    }
+  }
+  g.innerHTML=h;
+}
+
+function renderMonths(m){
+  var lastMonth=viewLastMonth();
+  var h='<div class="mrow head"><span></span><span></span><span class="mvals" style="display:flex;gap:10px;justify-content:flex-end">'+
+        '<b style="color:var(--uae)">UAE</b><b style="color:var(--ind)">IND</b><b style="color:var(--els)">ELS</b><b style="color:var(--text-3)">N/R</b></span></div>';
+  for(var mo=0; mo<=lastMonth; mo++){
+    var dim=new Date(Date.UTC(+YEAR,mo+1,0)).getUTCDate();
+    var t={UAE:0,India:0,Other:0,none:0};
+    for(var dd=1; dd<=dim; dd++){
+      var k=YEAR+"-"+String(mo+1).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+      var ss=m.dayMap[k]; if(!ss) continue;
+      var seen={}; ss.forEach(function(s){ if(!seen[s.c]){seen[s.c]=1; t[s.c]=(t[s.c]||0)+1;} });
+    }
+    var tot=t.UAE+t.India+t.Other+t.none || 1;
+    var stack='<i style="width:'+(t.UAE/tot*100)+'%;background:var(--uae)"></i>'+
+              '<i style="width:'+(t.India/tot*100)+'%;background:var(--ind)"></i>'+
+              '<i style="width:'+(t.Other/tot*100)+'%;background:var(--els)"></i>'+
+              '<i style="width:'+(t.none/tot*100)+'%;background:repeating-linear-gradient(45deg,var(--unk),var(--unk) 3px,transparent 3px,transparent 6px)"></i>';
+    h+='<div class="mrow"><div class="mn">'+MN[mo]+'</div><div class="mstack">'+stack+'</div>'+
+       '<div class="mvals"><b style="color:'+(t.UAE?"var(--uae)":"var(--text-3)")+'">'+t.UAE+'</b>'+
+       '<b style="color:'+(t.India?"var(--ind)":"var(--text-3)")+'">'+t.India+'</b>'+
+       '<b style="color:var(--text-3)">'+t.Other+'</b>'+
+       '<b style="color:'+(t.none?"var(--warn)":"var(--text-3)")+'">'+t.none+'</b></div></div>';
+  }
+  document.getElementById("months").innerHTML=h;
+}
+
+function renderTimeline(m){
+  var rows=m.segs.filter(function(s){return s.days>0;}).slice().reverse();
+  document.getElementById("timeline").innerHTML = rows.map(function(s){
+    var nm = s.c==="none" ? "No record" : countryName(s.c,s.place);
+    return '<tr class="'+(s.c==="none"?"gap":"")+'">'+
+      '<td><i class="cdot" style="background:'+(s.c==="none"?"var(--warn)":hue(s.c))+'"></i>'+esc(nm)+
+        (s.c!=="none"&&s.inPlace?' <span class="tag">'+esc(short(s.inPlace))+'</span>':'')+
+        (s.hops&&s.hops.length?' <span class="tag">+'+s.hops.length+' internal</span>':'')+
+        (s.assumed?' <span class="tag unk">position assumed at 1 Jan</span>':'')+'</td>'+
+      '<td class="mono">'+fmt(s.start)+'</td>'+
+      '<td class="mono">'+(s.open?'<span class="tag '+(s.c==="UAE"?"uae":s.c==="India"?"ind":"")+'">still there</span>':fmt(s.end))+'</td>'+
+      '<td class="num"><b>'+s.days+'</b></td>'+
+      '<td>'+(s.inLeg?'<span class="tid">'+esc(s.inLeg.id)+'</span>':'<span style="color:var(--text-3)">&mdash;</span>')+'</td>'+
+      '<td>'+(s.outLeg?'<span class="tid">'+esc(s.outLeg.id)+'</span>':'<span style="color:var(--text-3)">&mdash;</span>')+'</td></tr>';
+  }).join("") || '<tr><td colspan="6" class="empty">No stays in the data.</td></tr>';
+}
+
+function renderLegs(){
+  var sorted=legs.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});
+  document.getElementById("legCount").textContent=legs.length;
+  document.getElementById("legs").innerHTML=sorted.map(function(l){
+    function tag(p){var c=C(p);return c==="UAE"?'<span class="tag uae">UAE</span>':c==="India"?'<span class="tag ind">IND</span>':c===null?'<span class="tag unk">?</span>':'<span class="tag">'+esc(countryName("Other",p))+'</span>';}
+    var why = l.flown===false ? (NOTES[l.id]||"Marked as not flown.").replace(/<[^>]+>/g,"") : "";
+    return '<tr class="'+(l.flown===false?"excluded":"")+'"'+(why?' title="'+esc(why)+'"':'')+'>'+
+      '<td class="mono" style="white-space:nowrap">'+D(l.date).getUTCDate()+" "+MN[D(l.date).getUTCMonth()]+'</td>'+
+      '<td><span class="tid">'+esc(l.id)+'</span>'+(l.src?' <span class="tag" style="margin-left:5px">'+esc(l.src==="sheet"?"ticket":"portal")+'</span>':'')+'</td>'+
+      '<td><span class="route">'+esc(short(l.from))+' '+tag(l.from)+'<span class="arrow">&rarr;</span> '+esc(short(l.to))+' '+tag(l.to)+'</span></td>'+
+      '<td class="num" style="color:var(--text-2)">'+(l.budget?Number(l.budget).toLocaleString("en-IN"):"&mdash;")+'</td>'+
+      '<td style="text-align:center"><label class="sw2"><input type="checkbox" data-flown="'+esc(l.id)+'" '+(l.flown===false?"":"checked")+' aria-label="Flown"><i></i></label></td>'+
+      '<td style="text-align:right"><button class="ghost" data-del="'+esc(l.id)+'" title="Remove leg">&times;</button></td></tr>';
+  }).join("");
+}
+
+/* ---- persistence: this browser's local storage ---- */
+var KEY="tarun-residency-ledger-v1";
+function store(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({legs:legs, cfg:CFG, saved:new Date().toISOString()}));
+    setSaveState(true);
+  }catch(e){ setSaveState(false); }
+}
+function restore(){
+  try{
+    var raw=localStorage.getItem(KEY); if(!raw) return false;
+    var v=JSON.parse(raw);
+    if(v && v.legs && v.legs.length) legs=v.legs;
+    if(v && v.cfg){
+      if(v.cfg.rule) CFG.rule=v.cfg.rule;
+      if(v.cfg.ad) CFG.ad=v.cfg.ad;
+      if(typeof v.cfg.taxRate==="number") CFG.taxRate=v.cfg.taxRate;
+      ["uae","ind"].forEach(function(p){
+        if(v.cfg[p]){
+          if(typeof v.cfg[p].thr==="number") CFG[p].thr=v.cfg[p].thr;
+          if(v.cfg[p].mode) CFG[p].mode=v.cfg[p].mode;
+          if(typeof v.cfg[p].win==="number") CFG[p].win=v.cfg[p].win;
+        }
+      });
+    }
+    return true;
+  }catch(e){ return false; }
+}
+function saveLeg(){ store(); }
+function delLeg(){ store(); }
+function saveCfg(){ store(); }
+var STORAGE_OK=true;
+function setSaveState(ok){
+  if(ok===false) STORAGE_OK=false;
+  var el=document.getElementById("saveState");
+  el.textContent = STORAGE_OK ? "saved in this browser" : "storage blocked \u2014 export to keep changes";
+}
+function flash(msg){
+  var el=document.getElementById("saveState");
+  el.textContent=msg; el.style.color="var(--crit)";
+  setTimeout(function(){ el.style.color=""; setSaveState(); },4000);
+}
+function blobDownload(name, text, mime){
+  try{
+    var b=new Blob([text],{type:mime||"text/plain;charset=utf-8"});
+    var u=URL.createObjectURL(b), a=document.createElement("a");
+    a.href=u; a.download=name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(u); },100);
+  }catch(e){ flash("This browser blocked the download."); }
+}
+/* Served as a hosted page the browser's own download is blocked, so route
+   through the host when it offers one and fall back to a plain blob when
+   the file is opened directly. */
+function download(name, text, mime){
+  var host = (typeof window!=="undefined") && window.claude && typeof window.claude.use==="function";
+  if(!host) return blobDownload(name, text, mime);
+  try{
+    window.claude.use("downloads").then(function(dl){
+      if(!dl) return blobDownload(name, text, mime);
+      return dl.save({filename:name, data:text});
+    }).catch(function(){ flash("The download was declined."); });
+  }catch(e){ blobDownload(name, text, mime); }
+}
+
+/* ---- interaction ---- */
+var cg=document.getElementById("calgrid");
+cg.addEventListener("mouseover",function(e){
+  var t=e.target.closest("[data-tip]"); if(t) document.getElementById("readout").textContent=t.dataset.tip;
+});
+cg.addEventListener("mouseleave",function(){
+  document.getElementById("readout").textContent="Hover any day to see the date, the country, and the leg that put him there.";
+});
+
+document.getElementById("legs").addEventListener("change",function(e){
+  var id=e.target.dataset.flown; if(!id) return;
+  var l=legs.filter(function(x){return x.id===id;})[0]; if(!l) return;
+  l.flown=e.target.checked; store(); render();
+});
+document.getElementById("legs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-del]"); if(!b) return;
+  legs=legs.filter(function(x){return x.id!==b.dataset.del;});
+  store(); buildYears(); render();
+});
+
+function syncWinVisibility(){
+  document.getElementById("uaeWinGrp").hidden = CFG.uae.mode!=="rolling";
+  document.getElementById("indWinGrp").hidden = CFG.ind.mode!=="rolling";
+}
+function bindSpec(pfx,spec){
+  document.getElementById(pfx+"Thr").addEventListener("change",function(){
+    spec.thr=Math.max(1,parseInt(this.value,10)||1); this.value=spec.thr; saveCfg(); render();});
+  document.getElementById(pfx+"Mode").addEventListener("change",function(){
+    spec.mode=this.value; syncWinVisibility(); saveCfg(); render();});
+  document.getElementById(pfx+"WinN").addEventListener("change",function(){
+    spec.win=Math.max(1,parseInt(this.value,10)||1); this.value=spec.win; saveCfg(); render();});
+}
+bindSpec("uae",CFG.uae); bindSpec("ind",CFG.ind);
+document.getElementById("taxRate").addEventListener("change",function(){
+  CFG.taxRate=Math.min(100,Math.max(0,parseFloat(this.value)||0)); this.value=CFG.taxRate; saveCfg(); render();});
+document.getElementById("rule").addEventListener("change",function(){CFG.rule=this.value; saveCfg(); render();});
+document.getElementById("ad").addEventListener("change",function(){CFG.ad=this.value; saveCfg(); render();});
+
+document.getElementById("addBtn").addEventListener("click",function(){
+  var date=document.getElementById("nDate").value;
+  var id=document.getElementById("nId").value.trim();
+  var from=document.getElementById("nFrom").value.trim();
+  var to=document.getElementById("nTo").value.trim();
+  var budget=parseInt(String(document.getElementById("nBudget").value).replace(/[^0-9]/g,""),10)||0;
+  if(!date||!from||!to){ flash("Date, From and To are all needed to place a leg."); return; }
+  if(!id) id="MANUAL-"+date.replace(/-/g,"");
+  if(legs.some(function(x){return x.id===id;})){ flash("Ticket "+id+" is already in the ledger."); return; }
+  var l={id:id,date:date,from:from,to:to,budget:budget,flown:true};
+  legs.push(l); store(); buildYears(); render();
+  ["nDate","nId","nFrom","nTo","nBudget"].forEach(function(f){document.getElementById(f).value="";});
+});
+
+document.getElementById("csvBtn").addEventListener("click",function(){
+  var m=build(), rows=[["Country","Place","From","To","Days","Arrived on","Left on"]];
+  m.segs.filter(function(s){return s.days>0;}).forEach(function(s){
+    rows.push([s.c==="none"?"NO RECORD":s.c, s.place||"", s.start, s.open?"(present)":s.end, s.days,
+      s.inLeg?s.inLeg.id:"", s.outLeg?s.outLeg.id:""]);
+  });
+  rows.push([]);
+  ["India","UAE"].forEach(function(c){
+    rows.push([c+" days, "+viewStart()+" to "+viewEnd(),"","","",countryDays(m,c,viewStart(),viewEnd()),"",""]);
+  });
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  download("days-by-country-"+TODAY+".csv", csv, "text/csv;charset=utf-8");
+});
+
+document.getElementById("jsonBtn").addEventListener("click",function(){
+  download("residency-ledger-"+TODAY+".json", JSON.stringify({legs:legs,cfg:CFG},null,2), "application/json");
+});
+
+document.getElementById("importFile").addEventListener("change",function(){
+  var f=this.files && this.files[0]; if(!f) return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var v=JSON.parse(fr.result);
+      if(!v.legs || !v.legs.length) throw new Error("no legs");
+      legs=v.legs;
+      if(v.cfg) CFG=Object.assign(CFG,v.cfg);
+      syncInputs(); store(); render();
+      flashOK("Loaded "+legs.length+" legs from "+f.name);
+    }catch(e){ flash("That file isn't a ledger export."); }
+  };
+  fr.readAsText(f); this.value="";
+});
+function flashOK(msg){
+  var el=document.getElementById("saveState");
+  el.textContent=msg; el.style.color="var(--ok)";
+  setTimeout(function(){ el.style.color=""; setSaveState(); },4000);
+}
+
+document.getElementById("resetBtn").addEventListener("click",function(){
+  if(this.dataset.armed){
+    legs=BASE_LEGS.map(function(l){return Object.assign({},l);});
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    delete this.dataset.armed; this.textContent="Reset";
+    syncInputs(); render(); flashOK("Reset to the source travel data.");
+  } else {
+    this.dataset.armed="1"; this.textContent="Reset \u2014 sure?";
+    var b=this; setTimeout(function(){ delete b.dataset.armed; b.textContent="Reset"; },5000);
+  }
+});
+
+function syncInputs(){
+  document.getElementById("rule").value=CFG.rule;
+  document.getElementById("ad").value=CFG.ad;
+  document.getElementById("taxRate").value=CFG.taxRate;
+  document.getElementById("uaeThr").value=CFG.uae.thr;
+  document.getElementById("uaeMode").value=CFG.uae.mode;
+  document.getElementById("uaeWinN").value=CFG.uae.win;
+  document.getElementById("indThr").value=CFG.ind.thr;
+  document.getElementById("indMode").value=CFG.ind.mode;
+  document.getElementById("indWinN").value=CFG.ind.win;
+  syncWinVisibility();
+}
+
+/* year picker, for when the data spans more than the current year */
+function buildYears(){
+  var ys={}; ys[TODAY.slice(0,4)]=1;
+  legs.forEach(function(l){ if(l.date) ys[l.date.slice(0,4)]=1; });
+  var list=Object.keys(ys).sort();
+  var sel=document.getElementById("yearSel");
+  sel.innerHTML=list.map(function(y){return '<option value="'+y+'"'+(y===YEAR?" selected":"")+'>'+y+'</option>';}).join("");
+  sel.parentNode.hidden = list.length<2;
+}
+document.getElementById("yearSel").addEventListener("change",function(){ YEAR=this.value; render(); });
+
+restore();
+syncInputs();
+buildYears();
+render();
+setSaveState();
+
+/* keep the count honest if the page is left open across midnight */
+setInterval(function(){
+  var t=todayLocal();
+  if(t!==TODAY){ TODAY=t; if(YEAR<t.slice(0,4)) YEAR=t.slice(0,4); buildYears(); render(); }
+}, 60000);
+
+})();
+</script>
+
+</body>
+</html>
