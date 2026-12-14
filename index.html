@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Days spent in India and the UAE, tracked against the 180-day residency line and the UAE visit-visa limit.">
+<meta name="description" content="Days spent in India and the UAE, tracked against Indian tax residency (182 days, the 120-day rule, deemed residency) and the UAE tax-residency day test.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E6B77'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23fff'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23fff' opacity='.45'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23fff' opacity='.45'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <style>html{-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tarun's Residency Ledger</title>
@@ -250,7 +250,7 @@ footer li{margin-bottom:4px}
     <div>
       <div class="eyebrow">Travel compliance &middot; Tetr</div>
       <h1>Tarun Gangwar &mdash; days by country</h1>
-      <div class="sub">Where he has physically been, built leg by leg from issued tickets and boarding passes and cross-checked against the travel-desk portal. India against the 180-day residency line that puts worldwide income in scope, the UAE against its visit-visa limit. The count advances on its own each day.</div>
+      <div class="sub">Where he has physically been, built leg by leg from issued tickets and boarding passes and cross-checked against the travel-desk portal. India is tested against the residency rules of the Income-tax Act, 2025 for the tax year running 1 April to 31 March (182 days, the 120-day rule and deemed residency), and the UAE against its tax-residency day test. The count advances on its own each day.</div>
     </div>
     <div class="asof">as of<b class="mono" id="asof">&mdash;</b></div>
   </header>
@@ -276,7 +276,7 @@ footer li{margin-bottom:4px}
     <div class="panel gauge" id="gUAE" style="--hue:var(--uae)">
       <div class="top">
         <div>
-          <div class="flag"><i></i> United Arab Emirates &middot; visa</div>
+          <div class="flag"><i></i> <span id="uaeFlag">United Arab Emirates &middot; tax residency</span></div>
           <div class="bignum"><span class="n" id="uaeN">0</span><span class="d" id="uaeD">days</span></div>
         </div>
         <span class="pill" id="uaePill"><span class="dot"></span><span id="uaeTxt">&mdash;</span></span>
@@ -302,20 +302,39 @@ footer li{margin-bottom:4px}
   <div class="panel rules">
     <div class="rrow" style="--hue:var(--ind)">
       <span class="lead">India</span>
-      <div class="grp"><label>resident above</label><input type="number" id="indThr" min="1" max="366" value="180"><label>days</label></div>
+      <div class="grp"><label>resident at</label><input type="number" id="indThr" min="1" max="366" value="182"><label>days or more</label></div>
       <div class="grp"><label>counted over</label>
-        <select id="indMode"><option value="cal">the calendar year</option><option value="fy">the financial year (Apr&ndash;Mar)</option><option value="rolling">any rolling window</option></select>
+        <select id="indMode"><option value="fy">the tax year (Apr&ndash;Mar)</option><option value="cal">the calendar year</option><option value="rolling">any rolling window</option></select>
       </div>
       <div class="grp" id="indWinGrp" hidden><label>of</label><input type="number" id="indWinN" min="1" max="730" value="365"><label>days</label></div>
-      <div class="grp"><label>tax if resident</label><input type="number" id="taxRate" min="0" max="100" value="33"><label>%</label></div>
+    </div>
+    <div class="rrow" style="--hue:var(--ind)">
+      <span class="lead">Status</span>
+      <div class="grp"><label>Indian citizen living abroad, visiting</label>
+        <select id="pVisit"><option value="yes">yes</option><option value="no">no</option></select></div>
+      <div class="grp"><label>Indian income above &#8377;15 lakh</label>
+        <select id="pInc"><option value="unknown">not known</option><option value="no">no</option><option value="yes">yes</option></select></div>
+      <div class="grp"><label>liable to tax in the UAE</label>
+        <select id="pLiable"><option value="unknown">not confirmed</option><option value="yes">yes</option><option value="no">no</option></select></div>
+    </div>
+    <div class="rrow" style="--hue:var(--ind)">
+      <span class="lead">History</span>
+      <div class="grp"><label>days in India, previous 4 tax years</label><input type="number" id="pPrior4" min="0" max="1461" placeholder="?"></div>
+      <div class="grp"><label>resident in 2+ of previous 10 tax years</label>
+        <select id="pRes10"><option value="unknown">not known</option><option value="yes">yes</option><option value="no">no</option></select></div>
+      <div class="grp"><label>days in India, previous 7 tax years</label><input type="number" id="pPrior7" min="0" max="2557" placeholder="?"></div>
     </div>
     <div class="rrow" style="--hue:var(--uae)">
       <span class="lead">UAE</span>
-      <div class="grp"><label>limit</label><input type="number" id="uaeThr" min="1" max="366" value="90"><label>days</label></div>
-      <div class="grp"><label>counted over</label>
+      <div class="grp"><label>test</label>
+        <select id="uaeTest"><option value="trc">tax residency (183 / 90 days in 12 months)</option><option value="visa">visit-visa limit</option></select></div>
+      <div class="grp" id="uaeResGrp"><label>residence visa and a home or job in the UAE</label>
+        <select id="uaeRes"><option value="yes">yes (90-day test)</option><option value="no">no (183-day test)</option></select></div>
+      <div class="grp" id="uaeThrGrp" hidden><label>limit</label><input type="number" id="uaeThr" min="1" max="366" value="90"><label>days</label></div>
+      <div class="grp" id="uaeModeGrp" hidden><label>counted over</label>
         <select id="uaeMode"><option value="rolling">any rolling window</option><option value="cal">the calendar year</option><option value="fy">the financial year (Apr&ndash;Mar)</option></select>
       </div>
-      <div class="grp" id="uaeWinGrp"><label>of</label><input type="number" id="uaeWinN" min="1" max="730" value="180"><label>days</label></div>
+      <div class="grp" id="uaeWinGrp" hidden><label>of</label><input type="number" id="uaeWinN" min="1" max="730" value="180"><label>days</label></div>
     </div>
     <div class="rrow">
       <span class="lead" style="--hue:var(--text-3)">Both</span>
@@ -396,6 +415,8 @@ footer li{margin-bottom:4px}
           <option value="Delhi, India"></option>
           <option value="Dubai - United Arab Emirates"></option>
           <option value="Abu Dhabi - United Arab Emirates"></option>
+          <option value="Sharjah - United Arab Emirates"></option>
+          <option value="Shanghai, China"></option>
           <option value="Mumbai, Maharashtra, India"></option>
           <option value="Bangalore, Karnataka, India"></option>
           <option value="Hyderabad, Telangana, India"></option>
@@ -406,12 +427,20 @@ footer li{margin-bottom:4px}
     </div>
   </section>
 
+  <section>
+    <div class="shead"><h2>Open questions</h2><span class="note">Bookings that contradict each other; settle them against boarding passes or passport stamps</span></div>
+    <div class="panel" style="padding:14px 18px"><ul id="openqs" style="margin:0;padding-left:18px;line-height:1.6"></ul></div>
+  </section>
+
   <footer>
     <b>How the two numbers are built.</b> Every flown leg moves him from one country to the next, so the year reads as a chain of stays rather than a list of trips. A stay runs from the day he lands to the day he leaves.
     <ul>
-      <li><b>The India rule as applied here:</b> more than 180 days in the country in one year makes him resident, and resident means worldwide income is taxable in India at 33% no matter where it was earned. Both the day count and the rate are editable above. India's statutory test is worded as 182 days in the <i>financial</i> year, 1 April to 31 March, which produces a very different number from the same travel &mdash; the year basis is a dropdown so you can see both. Confirm which applies with your accountant; this is a tracker, not tax advice.</li>
-      <li><b>Travel days count twice by default.</b> On 29 August he was in India in the morning and the UAE by night, so that day counts for both. The two totals will therefore add to more than the days elapsed. That is the immigration reading; the setting above changes it.</li>
-      <li><b>Days at risk.</b> Where the chain breaks &mdash; a leg departs a country he was never recorded arriving in &mdash; those days belong to nobody and are shown hatched. They are excluded from the confirmed count but added into the at-risk figure, because if they turn out to have been spent in India they count against the 180. Adding the missing return leg below resolves them.</li>
+      <li><b>India, the tax year.</b> Residence is tested per tax year, 1 April to 31 March. From tax year 2026-27 the test sits in section 6 of the Income-tax Act, 2025; January to March 2026 belongs to tax year 2025-26 and the 1961 Act, with the same tests. The ledger starts on 1 January 2026, so it cannot fully count tax year 2025-26.</li>
+      <li><b>India, who is resident.</b> 182 days or more in India in the tax year makes him resident. For an Indian citizen living abroad who visits, the second test (60 days plus 365 days over the previous four years) only applies with Indian income above &#8377;15 lakh, and then with 120 days in place of 60; residence won that way is RNOR. Separately, an Indian citizen with Indian income above &#8377;15 lakh who is not liable to tax in any other country is a <i>deemed resident</i> (also RNOR) whatever his days. The UAE has no personal income tax, so whether he counts as liable to tax there needs a chartered accountant's view; set the answer above once it is confirmed.</li>
+      <li><b>India, what residence puts in scope.</b> A non-resident is taxed only on income earned or received in India. An RNOR is taxed on that plus foreign income from a business controlled in, or a profession set up in, India. Only a resident and ordinarily resident (ROR) is taxed on worldwide income; that needs residence in at least 2 of the previous 10 tax years and more than 729 days in India over the previous 7. Rates are the normal slab rates; residence changes what is taxed, not the rate. This ledger only covers 2026, so the history fields above are entered by hand.</li>
+      <li><b>UAE, tax residency.</b> A UAE tax residency certificate needs 183 days in the UAE in a 12-month period, or 90 days for a residence-visa holder with a permanent home or a job or business in the UAE (or a main home and centre of interests there, with no day count). Parts of a day count as days. The certificate is what supports his position under the India&ndash;UAE treaty. If he is in the UAE on a visit visa instead, switch the test to the visit-visa limit.</li>
+      <li><b>Travel days count in both countries by default.</b> On 29 August he was in the UAE in the morning and India by night, so that day counts for both. That matches how both India and the UAE count part days; the setting above changes it.</li>
+      <li><b>Days at risk.</b> Where the chain breaks &mdash; a leg departs a country he was never recorded arriving in &mdash; those days belong to nobody and are shown hatched. They are excluded from the confirmed count but added into the at-risk figure, because if they turn out to have been spent in India they count against the residency line. Adding the missing return leg below resolves them.</li>
       <li><b>Two sources.</b> Legs tagged <i>ticket</i> come from the travel sheet of issued e-tickets and boarding passes and are the stronger evidence; those tagged <i>portal</i> exist only as booking requests. Where the two disagree the ticket wins &mdash; the portal, for instance, records the 18 July Delhi&ndash;Dubai request, while the issued Air India ticket is for the 20th. A struck-through leg was marked not flown; hover it for the reason.</li>
       <li>This is reconstructed from bookings, not passport stamps. Treat it as a working record to check against, not as evidence.</li>
     </ul>
@@ -479,19 +508,48 @@ var BASE_LEGS=[
 {id:"TR#9681",date:"2026-08-22",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:33200,flown:true},
 {id:"TR#9737",date:"2026-08-25",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:48300,flown:true},
 {id:"TR#9737-R",date:"2026-08-27",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:true},
-{id:"TR#9809",date:"2026-08-29",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:19200,flown:true}
+{id:"TR#9809",date:"2026-08-29",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:19200,flown:true},
+{id:"TR#9874",date:"2026-09-01",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:40000,flown:false},
+{id:"TR#9972",date:"2026-09-05",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:67800,flown:true},
+{id:"TR#10082",date:"2026-09-09",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:52222,flown:true},
+{id:"TR#10083",date:"2026-09-10",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:54675,flown:true},
+{id:"TR#10386",date:"2026-09-20",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:19642,flown:true},
+{id:"TR#10387",date:"2026-09-21",from:"Delhi, India",to:"Shanghai, China",src:"portal",budget:52145,flown:true},
+{id:"TR#10387-b",date:"2026-09-24",from:"Shanghai, China",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:false},
+{id:"TR#10446",date:"2026-09-24",from:"Shanghai, China",to:"Delhi, India",src:"portal",budget:127193,flown:true},
+{id:"TR#10446-b",date:"2026-09-25",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:true},
+{id:"TR#10608",date:"2026-10-04",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:29300,flown:false},
+{id:"TR#10729",date:"2026-10-06",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:2999,flown:true},
+{id:"NN7AO2IO47702998132",date:"2026-10-14",from:"Sharjah - United Arab Emirates",to:"Delhi, India",src:"sheet",budget:25261,flown:true},
+{id:"TR#10986",date:"2026-10-16",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:31315,flown:true},
+{id:"TR#11204",date:"2026-10-25",from:"Sharjah - United Arab Emirates",to:"Delhi, India",src:"portal",budget:35201,flown:true},
+{id:"TR#11793",date:"2026-11-19",from:"Dubai - United Arab Emirates",to:"Bangalore, Karnataka, India",src:"portal",budget:116411,flown:true},
+{id:"TR#11793-b",date:"2026-11-19",from:"Bangalore, Karnataka, India",to:"Delhi, India",src:"portal",budget:0,flown:true},
+{id:"TR#11793-c",date:"2026-11-20",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:true},
+{id:"TR#12425",date:"2026-12-12",from:"Dubai - United Arab Emirates",to:"Delhi, India",src:"portal",budget:77977,flown:true},
+{id:"TR#12425-R",date:"2026-12-15",from:"Delhi, India",to:"Dubai - United Arab Emirates",src:"portal",budget:0,flown:true}
 ];
 
 var NOTES={
  "TR#7939-R":"Booked as the return of the 9 May round trip. The travel sheet has an Emirates e-ticket for Dubai&ndash;Hyderabad on 14 May instead, so this leg was moved.",
  "TR#8358-R":"The 13 Jun Delhi&ndash;Dubai return contradicts the sheet, which has him flying Navi Mumbai&ndash;Delhi on 13 Jun and Mumbai&ndash;Zurich&ndash;London on 16 Jun, reaching Dubai from Heathrow on the 17th.",
  "7OPC49":"An Air India ticket for Dubai&ndash;Delhi at 00:30 on 15 Jul with web check-in confirmed. It cannot have been flown: a boarding pass exists for Dubai&ndash;Bangalore on 13 Jul and another for Bangalore&ndash;Delhi on 14 Jul, so he had already left the UAE.",
- "87MMSE":"A second Bangalore&ndash;Delhi ticket for 15 Jul, duplicating the 14 Jul boarding pass on PNR ZECSGA. Domestic either way, so it does not move the count."
+ "87MMSE":"A second Bangalore&ndash;Delhi ticket for 15 Jul, duplicating the 14 Jul boarding pass on PNR ZECSGA. Domestic either way, so it does not move the count.",
+ "TR#9874":"Left at Booking Finalized in the portal with no ticket issued, so it was not flown.",
+ "TR#10387-b":"The Shanghai&ndash;Dubai leg of this request was replaced by TR#10446, Shanghai&ndash;Delhi on 24 Sep and Delhi&ndash;Dubai on 25 Sep.",
+ "TR#10608":"Left at Booking Finalized in the portal with no ticket issued, so it was not flown."
 };
+/* Doubts that stay open until someone checks a boarding pass or passport stamp. */
+var OPEN_QS=[
+ {title:"Three Delhi&ndash;Dubai tickets in four days",body:"TR#9972 (5 Sep), TR#10082 (9 Sep) and TR#10083 (10 Sep) all have issued tickets, but he can only have flown one. Untick the two he did not fly."},
+ {title:"Dubai&ndash;Delhi on 6 Oct, then Sharjah&ndash;Delhi on 14 Oct",body:"TR#10729 (only &#8377;2,999) has him in India from 6 Oct, but the Air India Express e-ticket has him leaving Sharjah on 14 Oct. Either a return to the UAE is missing or TR#10729 was not flown."},
+ {title:"No flight out of India after 25 Oct",body:"TR#11204 lands him in Delhi on 25 Oct and TR#11793 departs Dubai on 19 Nov. The flight back to the UAE in between is not in the portal."}
+];
 
-var CFG={rule:"both", ad:"uae", taxRate:33,
-  uae:{thr:90, mode:"rolling", win:180},
-  ind:{thr:180, mode:"cal", win:365}};
+var CFG={rule:"both", ad:"uae",
+  uae:{test:"trc", res:"yes", thr:90, mode:"rolling", win:180},
+  ind:{thr:182, mode:"fy", win:365},
+  indP:{visit:"yes", inc:"unknown", liable:"unknown", prior4:"", res10:"unknown", prior7:""}};
 var legs=BASE_LEGS.map(function(l){return Object.assign({},l);});
 var db=null, cfgDoc=null;
 
@@ -539,7 +597,7 @@ function winRange(spec, asOf){
 function winLabel(spec, asOf){
   var r=winRange(spec,asOf);
   if(spec.mode==="cal") return "calendar year, from "+fmt(r[0]);
-  if(spec.mode==="fy") return "financial year, from "+fmt(r[0]);
+  if(spec.mode==="fy"){ var y=+r[0].slice(0,4); return "tax year "+y+"-"+String(y+1).slice(2)+", from "+fmt(r[0]); }
   return "rolling window opens "+fmt(r[0]);
 }
 
@@ -650,8 +708,9 @@ function viewLastMonth(){ return YEAR<TODAY.slice(0,4) ? 11 : D(TODAY).getUTCMon
 function render(){
   var m=build();
   document.getElementById("asof").textContent=fmt(TODAY);
-  gauge(m,"India","ind",CFG.ind,true);
-  gauge(m,"UAE","uae",CFG.uae,false);
+  gaugeIndia(m);
+  gaugeUAE(m);
+  renderOpen();
   renderShare(m);
   renderCalendar(m);
   renderMonths(m);
@@ -659,76 +718,177 @@ function render(){
   renderLegs();
 }
 
-function gauge(m, country, pfx, spec, taxed){
-  var r=winRange(spec,TODAY);
-  var used=countryDays(m,country,r[0],r[1]);
-  var risk=riskDays(m,country,r[0],r[1]);
-  var worst=used+risk;
-  var pct=Math.min(100, used/spec.thr*100);
-  var riskPct=Math.min(100-pct, risk/spec.thr*100);
-  var state = used>spec.thr ? "crit" : (worst>=spec.thr || used>=spec.thr*0.85) ? "warn" : "ok";
-  var bar = state==="crit"?"var(--crit)":state==="warn"?"var(--warn)":hue(country);
-  document.getElementById(pfx==="uae"?"gUAE":"gIND").style.setProperty("--barcol",bar);
+/* ---- shared gauge pieces ---- */
+function setMeter(pfx, used, risk, line, spec){
+  var pct=Math.min(100, used/line*100);
+  var riskPct=Math.max(0, Math.min(100-pct, risk/line*100));
   document.getElementById(pfx+"N").textContent=used;
-  document.getElementById(pfx+"D").textContent="of "+spec.thr+" days";
+  document.getElementById(pfx+"D").textContent="of "+line+" days";
   document.getElementById(pfx+"Fill").style.width=pct+"%";
   var rk=document.getElementById(pfx+"Risk");
   rk.style.left=pct+"%"; rk.style.width=riskPct+"%";
   document.getElementById(pfx+"Win").textContent=winLabel(spec,TODAY);
-  document.getElementById(pfx+"Head").innerHTML = used<=spec.thr
-    ? "<b class='mono'>"+(spec.thr-used)+"</b> days of room"+(risk?" &middot; <b class='mono'>"+risk+"</b> at risk":"")
-    : "<b class='mono'>"+(used-spec.thr)+"</b> days over";
-  var p=document.getElementById(pfx+"Pill"); p.className="pill "+state;
-  document.getElementById(pfx+"Txt").textContent =
-    used>spec.thr ? (taxed?"Resident":"Over limit")
-    : worst>=spec.thr ? "At risk"
-    : state==="warn" ? "Approaching" : (taxed?"Non-resident":"Within limit");
-
-  /* consequence of crossing */
+}
+function setState(pfx, state, pill, ic, msg, verdict){
+  var bar = state==="crit"?"var(--crit)":state==="warn"?"var(--warn)":(pfx==="uae"?"var(--uae)":"var(--ind)");
+  document.getElementById(pfx==="uae"?"gUAE":"gIND").style.setProperty("--barcol",bar);
+  document.getElementById(pfx+"Pill").className="pill "+state;
+  document.getElementById(pfx+"Txt").textContent=pill;
   var cq=document.getElementById(pfx+"Conseq");
-  var cls = used>spec.thr ? "hit" : (worst>=spec.thr||used>=spec.thr*0.85) ? "near" : "safe";
-  var ic  = used>spec.thr ? (taxed?"Liable":"Breached") : worst>=spec.thr ? "At risk" : used>=spec.thr*0.85 ? "Close" : "Clear";
-  var msg;
-  if(taxed){
-    if(used>spec.thr) msg="Past "+spec.thr+" days in India, so worldwide income is taxable here at <b>"+CFG.taxRate+"%</b> for this year &mdash; wherever it was earned.";
-    else if(worst>=spec.thr) msg="<b>"+risk+" days</b> in April and May cannot be placed and sit either side of India. If they were spent here he is at <b>"+worst+"</b>, on or over the line, and the <b>"+CFG.taxRate+"%</b> worldwide charge is triggered.";
-    else if(used>=spec.thr*0.85) msg="<b>"+(spec.thr-used)+" days</b> from residency. Crossing "+spec.thr+" puts <b>worldwide</b> income in scope at <b>"+CFG.taxRate+"%</b>, not just what is earned in India.";
-    else msg="Under "+spec.thr+" days, so only India-sourced income is taxable. Crossing it puts <b>worldwide</b> income in scope at <b>"+CFG.taxRate+"%</b>.";
-  } else {
-    if(used>spec.thr) msg="Past the "+spec.thr+"-day visit limit for this window. Check the visa basis for the current stay.";
-    else if(worst>=spec.thr) msg="<b>"+risk+" unplaced days</b> could fall in this window, which would put the count at <b>"+worst+"</b>.";
-    else if(used>=spec.thr*0.85) msg="<b>"+(spec.thr-used)+" days</b> from the "+spec.thr+"-day visit limit, and he is in the country now.";
-    else msg="Inside the "+spec.thr+"-day visit allowance for this window.";
-  }
-  cq.className="conseq "+cls;
+  cq.className="conseq "+(state==="crit"?"hit":state==="warn"?"near":"safe");
   cq.innerHTML='<span class="ic">'+ic+'</span><span>'+msg+'</span>';
-
-  /* projection: continuous presence from tomorrow */
-  var proj=null;
-  if(used<spec.thr){
-    var sim={}; Object.keys(m.dayMap).forEach(function(k){sim[k]=m.dayMap[k];});
-    var fake={c:country};
-    for(var c=add(D(TODAY),1),i=0;i<420;c=add(c,1),i++){
-      sim[S(c)]=[fake];
-      var rr=winRange(spec,S(c)), n=0;
-      for(var d=D(rr[0]); d<=c; d=add(d,1)){
-        var ss=sim[S(d)]; if(!ss) continue;
-        for(var j=0;j<ss.length;j++) if(ss[j].c===country){ n++; break; }
-      }
-      if(n>spec.thr){ proj=S(c); break; }
-    }
-  }
-  var here=(m.segs.length && m.segs[m.segs.length-1].c===country);
-  var v=document.getElementById(pfx+"Verdict");
-  if(used>spec.thr) v.innerHTML="Already <b>"+(used-spec.thr)+" days past</b> the mark on this basis.";
-  else if(proj) v.innerHTML="He can spend <b>"+(spec.thr-used)+" more days</b> in "+country+" on this basis. Spent back to back from tomorrow, that runs out on <b>"+fmt(proj)+"</b>."+(here?" He is there now.":"");
-  else v.innerHTML="Continuous presence from today does not cross "+spec.thr+" days within the next year on this basis."+(here?" He is there now.":"");
-
+  document.getElementById(pfx+"Verdict").innerHTML=verdict;
+}
+function setBasis(m, country, pfx){
   var cal=countryDays(m,country,viewStart(),viewEnd());
   var stays=m.segs.filter(function(s){return s.c===country && s.days>0;}).length;
   var longest=m.segs.reduce(function(a,s){return s.c===country?Math.max(a,s.days):a;},0);
   document.getElementById(pfx+"Ytd").innerHTML="<b class='mono'>"+cal+"</b> days in "+YEAR;
   document.getElementById(pfx+"Visits").innerHTML="<b class='mono'>"+stays+"</b> stays &middot; longest <b class='mono'>"+longest+"</b>";
+}
+/* first date on which continuous presence from tomorrow brings the window count to `reach` */
+function projectReach(m, country, spec, reach){
+  var sim={}; Object.keys(m.dayMap).forEach(function(k){sim[k]=m.dayMap[k];});
+  var fake={c:country};
+  for(var c=add(D(TODAY),1),i=0;i<420;c=add(c,1),i++){
+    sim[S(c)]=[fake];
+    var rr=winRange(spec,S(c)), n=0;
+    for(var d=D(rr[0]); d<=c; d=add(d,1)){
+      var ss=sim[S(d)]; if(!ss) continue;
+      for(var j=0;j<ss.length;j++) if(ss[j].c===country){ n++; break; }
+    }
+    if(n>=reach) return S(c);
+  }
+  return null;
+}
+function hereNow(m,country){ return m.segs.length && m.segs[m.segs.length-1].c===country; }
+
+/* ---- India: residential status under section 6 ---- */
+function numOrNull(v){ return (v===""||v==null||isNaN(+v)) ? null : +v; }
+function indiaStatus(days){
+  var P=CFG.indP, thr=CFG.ind.thr;
+  var p4=numOrNull(P.prior4), p4ok = p4==null ? null : p4>=365;
+  /* the lower line: 120 days for a visiting citizen with Indian income over 15 lakh,
+     60 days for anyone else, both only with 365+ days over the previous 4 years */
+  var low=null;
+  if(P.visit==="yes"){ if(P.inc==="yes") low=120; } else low=60;
+  if(low && p4ok===false) low=null;
+  var line = low || thr;
+  var r={line:line, low:low, p4ok:p4ok, resident:false, maybe:false, forcedRNOR:false, deemed:false, basis:""};
+  if(days>=thr){ r.resident=true; r.basis=days+" days in India, at or over "+thr; }
+  else if(low && days>=low){
+    if(p4ok){ r.resident=true; r.forcedRNOR=(low===120);
+      r.basis=days+" days in India plus "+p4+" over the previous four years"+(low===120?" (120-day rule)":" (60-day rule)"); }
+    else { r.maybe=true; r.basis=days+" days in India, past the "+low+"-day line"; }
+  }
+  var deemedOpen = P.visit==="yes" && P.inc==="yes";
+  if(!r.resident && deemedOpen && P.liable==="no"){
+    r.resident=true; r.deemed=true; r.forcedRNOR=true;
+    r.basis="deemed resident: Indian citizen, Indian income above &#8377;15 lakh, not liable to tax elsewhere";
+  }
+  r.deemedOpen = !r.resident && deemedOpen && P.liable==="unknown";
+  if(r.resident){
+    var p7=numOrNull(P.prior7);
+    if(r.forcedRNOR || P.res10==="no" || (p7!=null && p7<=729)) r.kind="RNOR";
+    else if(P.res10==="yes" && p7!=null) r.kind="ROR";
+    else r.kind="RES";
+  } else r.kind = r.maybe ? "MAYBE" : r.deemedOpen ? "NR?" : "NR";
+  return r;
+}
+var SCOPE={
+  NR:"Only income earned or received in India is taxable in India.",
+  RNOR:"Income earned or received in India is taxable, plus foreign income from a business controlled in, or a profession set up in, India. Other foreign income stays out.",
+  ROR:"Worldwide income is taxable in India, at the normal slab rates, wherever it was earned.",
+  RES:"Resident for this tax year. Whether that means worldwide income (ROR) or only Indian and India-linked foreign income (RNOR) depends on his last 7 to 10 years: fill in the history fields above."
+};
+function gaugeIndia(m){
+  var spec=CFG.ind, r=winRange(spec,TODAY);
+  var used=countryDays(m,"India",r[0],r[1]), risk=riskDays(m,"India",r[0],r[1]);
+  var st=indiaStatus(used), sw=indiaStatus(used+risk), line=st.line;
+  setMeter("ind",used,risk,line,spec);
+  document.getElementById("indHead").innerHTML = used<line
+    ? "<b class='mono'>"+(line-used)+"</b> days to the "+line+"-day line"+(risk?" &middot; <b class='mono'>"+risk+"</b> at risk":"")
+    : "<b class='mono'>"+(used-line)+"</b> days past the "+line+"-day line";
+  var lineNote = line===120 ? " The line is 120 days, not 182, because his Indian income is above &#8377;15 lakh"+(st.p4ok?"":" (this applies if he spent 365+ days in India over the previous four tax years)")+"."
+               : line===60 ? " The line is 60 days because he is not marked as a citizen visiting from abroad"+(st.p4ok?"":" (this applies if he spent 365+ days in India over the previous four tax years)")+"."
+               : "";
+  var state, pill, ic, msg, verdict;
+  if(st.kind==="ROR"){ state="crit"; pill="Resident (ROR)"; ic="ROR"; msg=SCOPE.ROR+" Basis: "+st.basis+"."; }
+  else if(st.kind==="RES"){ state="crit"; pill="Resident"; ic="Resident"; msg=SCOPE.RES+" Basis: "+st.basis+"."; }
+  else if(st.kind==="RNOR"){ state="warn"; pill=st.deemed?"Deemed resident (RNOR)":"Resident (RNOR)"; ic="RNOR"; msg=SCOPE.RNOR+" Basis: "+st.basis+"."; }
+  else if(st.kind==="MAYBE"){ state="warn"; pill="Possibly resident"; ic="Check";
+    msg="He is past the "+st.low+"-day line. That makes him resident (RNOR) only if he spent 365 days or more in India over the previous four tax years: enter that figure above to settle it."; }
+  else if(st.kind==="NR?"){ state="warn"; pill="Check deemed residency"; ic="Check";
+    msg="On days alone he is non-resident. But an Indian citizen with Indian income above &#8377;15 lakh who is not liable to tax in any other country is a deemed resident (RNOR) whatever his days. The UAE has no personal income tax, so get a CA's view on whether he counts as liable to tax there and set the answer above."; }
+  else {
+    var near = sw.resident || sw.maybe;
+    state = near || used>=line*0.85 ? "warn" : "ok";
+    pill = near ? "At risk" : used>=line*0.85 ? "Approaching" : "Non-resident";
+    ic = near ? "At risk" : "Clear";
+    msg = SCOPE.NR + (near ? " <b>"+risk+" days</b> cannot be placed and sit next to India; if they were spent here he reaches <b>"+(used+risk)+"</b>, past the line." : "");
+    if(P_incUnknown()) msg+=" If his Indian income is above &#8377;15 lakh, the 120-day rule and deemed residency can apply: set it above.";
+  }
+  msg += lineNote;
+  if(st.resident) verdict="Resident for "+winLabel(spec,TODAY).replace(/, from.*/,"")+" on this basis, and that cannot be undone for this year by leaving.";
+  else {
+    var proj=projectReach(m,"India",spec,line), here=hereNow(m,"India");
+    verdict = proj
+      ? "<b>"+(line-used)+" more days</b> in India reach the "+line+"-day line. Spent back to back from tomorrow, that happens on <b>"+fmt(proj)+"</b>."+(here?" He is there now.":"")
+      : "Continuous presence from today does not reach "+line+" days in this tax year."+(here?" He is there now.":"");
+  }
+  setState("ind",state,pill,ic,msg,verdict);
+  setBasis(m,"India","ind");
+}
+function P_incUnknown(){ return CFG.indP.visit==="yes" && CFG.indP.inc==="unknown"; }
+
+/* ---- UAE: tax-residency day test, or the old visit-visa limit ---- */
+function uaeSpec(){
+  if(CFG.uae.test==="trc") return {thr:CFG.uae.res==="yes"?90:183, mode:"rolling", win:365};
+  return CFG.uae;
+}
+function gaugeUAE(m){
+  var trc=CFG.uae.test==="trc", spec=uaeSpec(), r=winRange(spec,TODAY);
+  var used=countryDays(m,"UAE",r[0],r[1]), risk=riskDays(m,"UAE",r[0],r[1]);
+  document.getElementById("uaeFlag").innerHTML="United Arab Emirates &middot; "+(trc?"tax residency":"visa");
+  setMeter("uae",used,risk,spec.thr,spec);
+  if(trc) document.getElementById("uaeD").textContent="days · test is "+spec.thr;
+  var state,pill,ic,msg,verdict,here=hereNow(m,"UAE");
+  if(trc){
+    var met=used>=spec.thr;
+    document.getElementById("uaeHead").innerHTML = met
+      ? "<b class='mono'>"+(used-spec.thr)+"</b> days above the "+spec.thr+"-day test"
+      : "<b class='mono'>"+(spec.thr-used)+"</b> days short of the "+spec.thr+"-day test";
+    var testTxt = spec.thr===90 ? "the 90-day test (residence visa plus a permanent home, or a job or business, in the UAE)" : "the 183-day test";
+    if(met){ state="ok"; pill="Meets day test"; ic="Clear";
+      msg=used+" days in the UAE over the last 12 months meets "+testTxt+" for a UAE tax residency certificate, which supports his position under the India&ndash;UAE treaty.";
+      verdict="Stays clear as long as the 12-month count holds at "+spec.thr+" or more.";
+    } else { state="warn"; pill="Short of day test"; ic="Short";
+      msg="Only "+used+" days in the UAE over the last 12 months, short of "+testTxt+". Without a certificate it is harder to show he is liable to tax in the UAE.";
+      var pj=projectReach(m,"UAE",spec,spec.thr);
+      verdict = pj ? "Spent back to back from tomorrow, he meets it on <b>"+fmt(pj)+"</b>."+(here?" He is there now.":"") : "";
+    }
+  } else {
+    document.getElementById("uaeHead").innerHTML = used<=spec.thr
+      ? "<b class='mono'>"+(spec.thr-used)+"</b> days of room"+(risk?" &middot; <b class='mono'>"+risk+"</b> at risk":"")
+      : "<b class='mono'>"+(used-spec.thr)+"</b> days over";
+    var worst=used+risk;
+    if(used>spec.thr){ state="crit"; pill="Over limit"; ic="Breached"; msg="Past the "+spec.thr+"-day visit limit for this window. Check the visa basis for the current stay."; verdict="Already <b>"+(used-spec.thr)+" days past</b> the mark on this basis."; }
+    else {
+      state = (worst>=spec.thr||used>=spec.thr*0.85) ? "warn" : "ok";
+      pill = worst>=spec.thr ? "At risk" : state==="warn" ? "Approaching" : "Within limit";
+      ic = worst>=spec.thr ? "At risk" : used>=spec.thr*0.85 ? "Close" : "Clear";
+      msg = worst>=spec.thr ? "<b>"+risk+" unplaced days</b> could fall in this window, which would put the count at <b>"+worst+"</b>." : "Inside the "+spec.thr+"-day visit allowance for this window.";
+      var pv=projectReach(m,"UAE",spec,spec.thr+1);
+      verdict = pv ? "He can spend <b>"+(spec.thr-used)+" more days</b> in the UAE on this basis. Spent back to back from tomorrow, that runs out on <b>"+fmt(pv)+"</b>."+(here?" He is there now.":"") : "Continuous presence from today does not cross "+spec.thr+" days within the next year on this basis.";
+    }
+  }
+  setState("uae",state,pill,ic,msg,verdict);
+  setBasis(m,"UAE","uae");
+}
+
+function renderOpen(){
+  var el=document.getElementById("openqs"); if(!el) return;
+  el.innerHTML=OPEN_QS.map(function(q){return '<li><b>'+q.title+'.</b> '+q.body+'</li>';}).join("");
 }
 
 function renderShare(m){
@@ -851,30 +1011,39 @@ function renderLegs(){
 }
 
 /* ---- persistence: this browser's local storage ---- */
-var KEY="tarun-residency-ledger-v1";
+var KEY="tarun-residency-ledger-v2", OLD_KEY="tarun-residency-ledger-v1";
 function store(){
   try{
     localStorage.setItem(KEY, JSON.stringify({legs:legs, cfg:CFG, saved:new Date().toISOString()}));
     setSaveState(true);
   }catch(e){ setSaveState(false); }
 }
+function mergeCfg(c){
+  if(!c) return;
+  if(c.rule) CFG.rule=c.rule;
+  if(c.ad) CFG.ad=c.ad;
+  ["uae","ind","indP"].forEach(function(p){ if(c[p]) Object.keys(CFG[p]).forEach(function(k){ if(c[p][k]!==undefined) CFG[p][k]=c[p][k]; }); });
+}
 function restore(){
   try{
-    var raw=localStorage.getItem(KEY); if(!raw) return false;
-    var v=JSON.parse(raw);
-    if(v && v.legs && v.legs.length) legs=v.legs;
-    if(v && v.cfg){
-      if(v.cfg.rule) CFG.rule=v.cfg.rule;
-      if(v.cfg.ad) CFG.ad=v.cfg.ad;
-      if(typeof v.cfg.taxRate==="number") CFG.taxRate=v.cfg.taxRate;
-      ["uae","ind"].forEach(function(p){
-        if(v.cfg[p]){
-          if(typeof v.cfg[p].thr==="number") CFG[p].thr=v.cfg[p].thr;
-          if(v.cfg[p].mode) CFG[p].mode=v.cfg[p].mode;
-          if(typeof v.cfg[p].win==="number") CFG[p].win=v.cfg[p].win;
-        }
-      });
+    var raw=localStorage.getItem(KEY);
+    if(raw){
+      var v=JSON.parse(raw);
+      if(v && v.legs && v.legs.length) legs=v.legs;
+      if(v && v.cfg) mergeCfg(v.cfg);
+      return true;
     }
+    /* first visit since the tax rules changed: keep this browser's legs, take the
+       new defaults (tax year, 182 days), and add any legs the page now ships with */
+    var old=localStorage.getItem(OLD_KEY); if(!old) return false;
+    var o=JSON.parse(old);
+    if(o && o.legs && o.legs.length){
+      var have={}; o.legs.forEach(function(l){have[l.id]=1;});
+      legs=o.legs.concat(BASE_LEGS.filter(function(l){return !have[l.id];}).map(function(l){return Object.assign({},l);}));
+      legs.forEach(function(l){ var b=BASE_LEGS.filter(function(x){return x.id===l.id;})[0]; if(b && !l.src) l.src=b.src; });
+    }
+    if(o && o.cfg){ if(o.cfg.rule) CFG.rule=o.cfg.rule; if(o.cfg.ad) CFG.ad=o.cfg.ad; }
+    store();
     return true;
   }catch(e){ return false; }
 }
@@ -935,7 +1104,11 @@ document.getElementById("legs").addEventListener("click",function(e){
 });
 
 function syncWinVisibility(){
-  document.getElementById("uaeWinGrp").hidden = CFG.uae.mode!=="rolling";
+  var visa=CFG.uae.test==="visa";
+  document.getElementById("uaeResGrp").hidden = visa;
+  document.getElementById("uaeThrGrp").hidden = !visa;
+  document.getElementById("uaeModeGrp").hidden = !visa;
+  document.getElementById("uaeWinGrp").hidden = !visa || CFG.uae.mode!=="rolling";
   document.getElementById("indWinGrp").hidden = CFG.ind.mode!=="rolling";
 }
 function bindSpec(pfx,spec){
@@ -947,8 +1120,15 @@ function bindSpec(pfx,spec){
     spec.win=Math.max(1,parseInt(this.value,10)||1); this.value=spec.win; saveCfg(); render();});
 }
 bindSpec("uae",CFG.uae); bindSpec("ind",CFG.ind);
-document.getElementById("taxRate").addEventListener("change",function(){
-  CFG.taxRate=Math.min(100,Math.max(0,parseFloat(this.value)||0)); this.value=CFG.taxRate; saveCfg(); render();});
+[["pVisit","visit"],["pInc","inc"],["pLiable","liable"],["pRes10","res10"]].forEach(function(x){
+  document.getElementById(x[0]).addEventListener("change",function(){ CFG.indP[x[1]]=this.value; saveCfg(); render(); });
+});
+[["pPrior4","prior4"],["pPrior7","prior7"]].forEach(function(x){
+  document.getElementById(x[0]).addEventListener("change",function(){
+    var v=this.value.trim(); CFG.indP[x[1]] = v==="" ? "" : String(Math.max(0,parseInt(v,10)||0)); this.value=CFG.indP[x[1]]; saveCfg(); render(); });
+});
+document.getElementById("uaeTest").addEventListener("change",function(){ CFG.uae.test=this.value; syncWinVisibility(); saveCfg(); render(); });
+document.getElementById("uaeRes").addEventListener("change",function(){ CFG.uae.res=this.value; saveCfg(); render(); });
 document.getElementById("rule").addEventListener("change",function(){CFG.rule=this.value; saveCfg(); render();});
 document.getElementById("ad").addEventListener("change",function(){CFG.ad=this.value; saveCfg(); render();});
 
@@ -992,7 +1172,7 @@ document.getElementById("importFile").addEventListener("change",function(){
       var v=JSON.parse(fr.result);
       if(!v.legs || !v.legs.length) throw new Error("no legs");
       legs=v.legs;
-      if(v.cfg) CFG=Object.assign(CFG,v.cfg);
+      if(v.cfg) mergeCfg(v.cfg);
       syncInputs(); store(); render();
       flashOK("Loaded "+legs.length+" legs from "+f.name);
     }catch(e){ flash("That file isn't a ledger export."); }
@@ -1020,7 +1200,14 @@ document.getElementById("resetBtn").addEventListener("click",function(){
 function syncInputs(){
   document.getElementById("rule").value=CFG.rule;
   document.getElementById("ad").value=CFG.ad;
-  document.getElementById("taxRate").value=CFG.taxRate;
+  document.getElementById("pVisit").value=CFG.indP.visit;
+  document.getElementById("pInc").value=CFG.indP.inc;
+  document.getElementById("pLiable").value=CFG.indP.liable;
+  document.getElementById("pRes10").value=CFG.indP.res10;
+  document.getElementById("pPrior4").value=CFG.indP.prior4;
+  document.getElementById("pPrior7").value=CFG.indP.prior7;
+  document.getElementById("uaeTest").value=CFG.uae.test;
+  document.getElementById("uaeRes").value=CFG.uae.res;
   document.getElementById("uaeThr").value=CFG.uae.thr;
   document.getElementById("uaeMode").value=CFG.uae.mode;
   document.getElementById("uaeWinN").value=CFG.uae.win;
