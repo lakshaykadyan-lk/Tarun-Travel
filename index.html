@@ -78,13 +78,11 @@ header .sub{color:var(--text-2); margin-top:5px; font-size:13px; max-width:62ch}
 
 .panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
 
-.absence{padding:16px 20px; gap:7px; border-inline-start:4px solid var(--uae)}
-.absence h2{font-size:17px}
-.absence p{margin:0; color:var(--text-2)}
-.absence .result{font-size:18px; color:var(--text)}
-.absence details{font-size:12px; color:var(--text-2)}
-.absence summary{cursor:pointer}
-.absence details p{margin-top:6px}
+.absence{padding:12px 16px; border-inline-start:4px solid var(--uae)}
+.absence summary{cursor:pointer; font-weight:600}
+.absence summary::marker{color:var(--uae)}
+.absence summary:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
+.absence p{margin:6px 0 0; font-size:12px; color:var(--text-2)}
 
 /* twin gauges */
 .twin{display:grid; grid-template-columns:1fr 1fr; gap:16px}
@@ -263,17 +261,12 @@ footer li{margin-bottom:4px}
     <div class="asof">as of<b class="mono" id="asof">&mdash;</b></div>
   </header>
 
-  <section class="panel absence" aria-labelledby="absenceTitle">
-    <div class="eyebrow">Provisional &middot; ledger estimate</div>
-    <h2 id="absenceTitle">Continuous absence from the UAE &middot; 90-day scenario</h2>
-    <div id="absenceResult" aria-live="polite">
-      <p class="result" id="absenceHeadline">&mdash;</p>
-      <p id="absenceDates">&mdash;</p>
-      <p id="absenceCoverage" class="hint">&mdash;</p>
-    </div>
-    <p class="hint">The 90-day alternative also requires UAE or other GCC nationality, or a valid UAE residence permit, plus a permanent place of residence, employment or business in the UAE. Tax residency, treaty eligibility and tax liability require separate review.</p>
+  <section class="panel absence" aria-label="UAE continuous-absence scenario">
     <details>
-      <summary>How the estimate is calculated</summary>
+      <summary><span id="absenceHeadline" aria-live="polite">&mdash;</span></summary>
+      <p id="absenceDates">&mdash;</p>
+      <p id="absenceCoverage">&mdash;</p>
+      <p class="hint">The 90-day alternative also requires UAE or other GCC nationality, or a valid UAE residence permit, plus a permanent place of residence, employment or business in the UAE. Tax residency, treaty eligibility and tax liability require separate review.</p>
       <p>Starting tomorrow in UAE local time, the scenario assumes zero UAE presence on every future day. It advances the 12-calendar-month window one day at a time and reports the first date the count would fall below 90. The date after each window's end is shifted back 12 months, clamping to the last day when needed. The window includes its start and end dates.</p>
       <p>UAE means all emirates, and any part of a day counts once, including arrival and departure. The travel-day and Dubai-only settings still apply to ledger views and the visit-visa gauge. They are ignored for UAE tax day counts. The difference between today's count and 90 measures today's margin only.</p>
       <p>Gaps and disputed travel are unverified. The estimate uses the current Flown selections and can include disputed bookings and inferred stays through today. It excludes unplaced dates and ignores future bookings. Date-only legs use their recorded date for both endpoints. Check actual UAE arrival and departure dates against entry and exit records.</p>
@@ -978,10 +971,19 @@ function renderAbsence(m){
     if(!spans || !spans.some(function(s){return s.c!=="none";})) unplaced++;
   }
   var portal=m.portal.filter(function(l){return l.date>=start;}).length;
-  document.getElementById("absenceHeadline").textContent=result
-    ? result.days+" full consecutive "+(result.days===1?"day":"days")+" outside the UAE"
-    : "0 full days at or above the modeled threshold";
-  var scenario="Starting "+fmt(S(add(D(now),1)))+" (UAE time). ";
+  var tomorrow=fmt(S(add(D(now),1)));
+  var noData=unplaced===diff(D(start),D(now))+1;
+  var projection;
+  if(noData){
+    projection="no absence estimate from "+tomorrow+" (90-day scenario, no usable dates)";
+  } else if(result){
+    projection=result.days+" consecutive full "+(result.days===1?"day":"days")+" outside from "+tomorrow+" (90-day scenario)";
+  } else {
+    projection="0 consecutive full days outside from "+tomorrow+" (90-day scenario, already below 90)";
+  }
+  document.getElementById("absenceHeadline").textContent="Provisional: "+dates.length+" modeled UAE "
+    +(dates.length===1?"day":"days")+" in the last 12 months · "+projection;
+  var scenario="Starting "+tomorrow+" (UAE time). ";
   if(result){
     scenario+="Without a return the count first drops to "+result.count+" on "+fmt(result.lapse)+". ";
     if(result.count===89){
@@ -992,6 +994,8 @@ function renderAbsence(m){
     } else {
       scenario+="No arrival starting tomorrow can maintain 90 on that date. Even a UAE part-day tomorrow would leave the count below 90.";
     }
+  } else if(noData){
+    scenario+="The current window has no usable ledger dates. The modeled count has no coverage, so the scenario has no return deadline.";
   } else {
     scenario+="The ledger is already below 90 today. No return date can preserve a count of 90 from today under this scenario.";
   }
